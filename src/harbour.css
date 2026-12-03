@@ -35,14 +35,26 @@
   text-decoration: none;
 }
 .hb-logo-mark {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--navy);
-  color: #fff;
+  width: 44px;
+  height: 44px;
+}
+.hb-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.hb-logo-text strong {
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hb-logo-text small {
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #8a4f1f;
 }
 .hb-nav {
   display: flex;

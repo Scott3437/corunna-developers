@@ -9,7 +9,7 @@ export const studio = {
   tagline: 'Independent software studio, made in Australia',
   intro:
     'We design, build and run our own products: practical software for community sport, sports careers and the places people share.',
-  email: 'admin@chorenomore.com',
+  email: 'support@corunnadevelopers.com',
   principles: [
     { icon: 'pi pi-compass', title: 'Built for real people', text: 'Volunteers, parents, hosts and job seekers. If it needs a manual, we have not finished it.' },
     { icon: 'pi pi-shield', title: 'Privacy first', text: 'We collect what a product needs and nothing more, and we never sell it.' },

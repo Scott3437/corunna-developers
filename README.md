@@ -6,12 +6,10 @@ SportApply and UGuide.
 Built with React 19, TypeScript, Vite and PrimeReact 10 (MIT), the same way as uguide-web, sportapply-web and
 chantello-web. It's a static site: no backend, no environment variables.
 
-## Design options (for now)
+## Design
 
-The page can be shown in three designs, switched with the bar at the bottom of the page or `?design=` in the
-address: **A · Harbour** (light, editorial), **B · Midnight** (dark, bento grid) and **C · Outback** (gum green and wattle gold, serif).
-All three read the same content from `src/content.ts`. Once one is chosen, the other two and the switcher
-(`src/App.tsx`, `.design-switcher` in `src/index.css`) are removed.
+Light and editorial ("Harbour", chosen by the owner on 3 Dec 2026 from three options): `src/Harbour.tsx` and
+`src/harbour.css`, Inter throughout, navy on paper, and each product in its own brand colours.
 
 ## Content
 

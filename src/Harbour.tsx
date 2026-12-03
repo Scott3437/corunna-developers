@@ -2,10 +2,10 @@ import type { CSSProperties } from 'react'
 import { Button } from 'primereact/button'
 import { Chip } from 'primereact/chip'
 import { Tag } from 'primereact/tag'
-import { projects, studio, year } from '../content'
+import { projects, studio, year } from './content'
 import './harbour.css'
 
-/** Option A: light and editorial. Lots of white space, each project in its own colours. */
+/** The site: light and editorial, with lots of white space and each product in its own colours. */
 export function Harbour() {
   return (
     <div className="hb">

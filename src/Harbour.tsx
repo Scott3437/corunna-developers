@@ -50,17 +50,17 @@ export function Harbour() {
             <Button label="Contact us" outlined onClick={() => (location.href = `mailto:${studio.email}`)} />
           </div>
         </div>
-        <div className="hb-hero-stack" aria-hidden>
+        <nav className="hb-hero-stack" aria-label="Our products">
           {projects.map((p, i) => (
-            <div key={p.id} className="hb-hero-tile" style={{ '--c': p.colour, '--i': i } as CSSProperties}>
+            <a key={p.id} href={`#${p.id}`} className="hb-hero-tile" style={{ '--c': p.colour, '--i': i } as CSSProperties}>
               <img src={p.logo} alt="" />
               <div>
                 <strong>{p.name}</strong>
                 <span>{p.category}</span>
               </div>
-            </div>
+            </a>
           ))}
-        </div>
+        </nav>
       </section>
 
       <Catchment />
@@ -73,6 +73,7 @@ export function Harbour() {
         {projects.map((p, i) => (
           <article
             key={p.id}
+            id={p.id}
             className={`hb-project${i % 2 ? ' hb-project-flip' : ''}`}
             data-fx="tilt"
             style={{ '--c': p.colour, '--a': p.accent, '--ink': p.ink } as CSSProperties}

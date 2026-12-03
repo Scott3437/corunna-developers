@@ -116,7 +116,7 @@ export function startScrollEffects(root: HTMLElement): () => void {
       if (inView(r)) {
         const p = clamp((vh - r.top) / (vh * 0.7))
         contact.style.setProperty('--cp', clamp(p * 1.3 - 0.2).toFixed(3))
-        contactWords.forEach((w, i) => w.style.setProperty('--wo', clamp(p * 1.6 - 0.3 - i * 0.07).toFixed(3)))
+        contactWords.forEach((w, i) => w.style.setProperty('--wo', clamp(p * 2.2 - 0.3 - i * 0.05).toFixed(3)))
       }
     }
 

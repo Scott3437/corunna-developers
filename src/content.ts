@@ -33,7 +33,50 @@ export interface Project {
   highlights: string[]
   platforms: string[]
   stack: string[]
+  /** App store listings. A listing with no url shows as "coming soon". */
+  stores?: StoreListing[]
+  /** The product's own social media channels, as linked from its website */
+  socials?: SocialLink[]
 }
+
+export type SocialNetwork = 'facebook' | 'instagram' | 'x' | 'linkedin' | 'youtube' | 'tiktok'
+
+export const networkNames: Record<SocialNetwork, string> = {
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  x: 'X',
+  linkedin: 'LinkedIn',
+  youtube: 'YouTube',
+  tiktok: 'TikTok',
+}
+
+export interface SocialLink {
+  network: SocialNetwork
+  url: string
+}
+
+export interface StoreListing {
+  store: 'google-play' | 'app-store'
+  url?: string
+}
+
+/**
+ * Verifications the studio holds with Google and Microsoft. Neither program publishes badge artwork, and their logos
+ * may not be used to imply endorsement, so these show as plain text with a neutral icon.
+ */
+export interface Verification {
+  title: string
+  detail: string
+  icon: string
+}
+
+export const verifications: Verification[] = [
+  { title: 'Google verified app', detail: 'Passed Google’s OAuth app review', icon: 'pi pi-shield' },
+  { title: 'Microsoft verified publisher', detail: 'Checked through Microsoft Partner Center', icon: 'pi pi-verified' },
+]
+
+/** Google's official "Get it on Google Play" badge, served by Google (https://play.google.com/intl/en_us/badges/) */
+export const googlePlayBadge = 'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'
 
 export const projects: Project[] = [
   {
@@ -52,6 +95,15 @@ export const projects: Project[] = [
     highlights: ['Posts, chat and fixtures', 'Availability and a club store', 'Clubs in their own colours', 'Parents in every child chat'],
     platforms: ['Web', 'iPhone', 'Android'],
     stack: ['React', 'PrimeReact', 'Expo', 'Supabase', 'Cloudflare'],
+    stores: [{ store: 'google-play', url: 'https://play.google.com/store/apps/details?id=com.clubhorn.app' }, { store: 'app-store' }],
+    socials: [
+      { network: 'facebook', url: 'https://www.facebook.com/chantelloapp' },
+      { network: 'instagram', url: 'https://www.instagram.com/chantelloapp/' },
+      { network: 'tiktok', url: 'https://www.tiktok.com/@chantelloapp' },
+      { network: 'youtube', url: 'https://www.youtube.com/@chantelloapp' },
+      { network: 'linkedin', url: 'https://www.linkedin.com/company/chantello' },
+      { network: 'x', url: 'https://x.com/chantelloapp' },
+    ],
   },
   {
     id: 'sportapply',
@@ -69,6 +121,13 @@ export const projects: Project[] = [
     highlights: ['Every ad checked by staff', 'Apply with or without an account', 'Applicant AI writes from your CV', 'Talent pool for advertisers'],
     platforms: ['Web'],
     stack: ['React', 'PrimeReact', 'Supabase', 'Stripe', 'Cloudflare'],
+    socials: [
+      { network: 'facebook', url: 'https://www.facebook.com/sportapply' },
+      { network: 'instagram', url: 'https://www.instagram.com/sportapply/' },
+      { network: 'tiktok', url: 'https://www.tiktok.com/@sportapply' },
+      { network: 'youtube', url: 'https://www.youtube.com/@SportApply' },
+      { network: 'linkedin', url: 'https://www.linkedin.com/company/sportapply/' },
+    ],
   },
   {
     id: 'uguide',
@@ -86,6 +145,10 @@ export const projects: Project[] = [
     highlights: ['A QR code for every section', '40+ languages', 'No app to install', 'Codes never need reprinting'],
     platforms: ['Web'],
     stack: ['React', 'PrimeReact', 'Supabase', 'Stripe', 'Cloudflare'],
+    socials: [
+      { network: 'facebook', url: 'https://www.facebook.com/profile.php?id=61595114597806' },
+      { network: 'instagram', url: 'https://www.instagram.com/uguide.fyi/' },
+    ],
   },
 ]
 

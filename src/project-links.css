@@ -1,0 +1,108 @@
+/* Each product's own store badges, verifications and social links. */
+.hb-proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 24px;
+}
+.hb-store-badge {
+  display: inline-flex;
+  margin: -8px -10px;
+}
+.hb-store-badge img {
+  height: 56px;
+  width: auto;
+}
+.hb-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.hb-verified svg {
+  flex: none;
+}
+.hb-verified span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.hb-verified strong {
+  font-size: 13px;
+}
+.hb-verified small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hb-store-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px dashed #b9b4a8;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.hb-store-soon i {
+  font-size: 18px;
+}
+.hb-store-soon span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.hb-store-soon small {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hb-store-soon strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+.hb-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Round icons in the product's colour, as each product's own footer has them */
+.hb-socials a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c, var(--navy)) 10%, #fff);
+  color: var(--c, var(--navy));
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.hb-socials .pi {
+  font-size: 1.1rem;
+}
+.hb-social-svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.hb-socials a:hover {
+  background: var(--c, var(--navy));
+  color: #fff;
+}
+.hb-socials a:focus-visible {
+  outline: 2px solid var(--c, var(--navy));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-socials a {
+    transition: none;
+  }
+}

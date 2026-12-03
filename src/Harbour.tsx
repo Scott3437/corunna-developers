@@ -4,6 +4,7 @@ import { Chip } from 'primereact/chip'
 import { Tag } from 'primereact/tag'
 import { projects, studio, year } from './content'
 import corunnaMark from './assets/corunna-mark.svg'
+import { ProjectLinks } from './ProjectLinks'
 import './harbour.css'
 
 /** The site: light and editorial, with lots of white space and each product in its own colours. */
@@ -78,6 +79,7 @@ export function Harbour() {
                   <Chip key={s} label={s} />
                 ))}
               </div>
+              <ProjectLinks project={p} />
               <a className="hb-visit p-button" href={p.url} target="_blank" rel="noopener">
                 Visit {p.host} <i className="pi pi-arrow-up-right" aria-hidden />
               </a>

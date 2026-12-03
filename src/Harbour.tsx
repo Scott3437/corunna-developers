@@ -3,7 +3,6 @@ import { Button } from 'primereact/button'
 import { projects, studio, year } from './content'
 import corunnaMark from './assets/corunna-mark.svg'
 import { Catchment } from './Catchment'
-import { ProductStory } from './ProductStory'
 import { ProjectText, WindowBody } from './ProjectText'
 import { startScrollEffects } from './scrollfx'
 import './harbour.css'
@@ -71,7 +70,6 @@ export function Harbour() {
           <p className="hb-eyebrow">Our work</p>
           <h2>Three products, built and run in-house</h2>
         </div>
-        <ProductStory />
         {projects.map((p, i) => (
           <article
             key={p.id}

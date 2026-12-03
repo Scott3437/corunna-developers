@@ -3,7 +3,7 @@ import { Tag } from 'primereact/tag'
 import type { CSSProperties, HTMLAttributes } from 'react'
 import type { Project } from './content'
 
-/** A product's name, story, highlights and link. Used by the product rows and by the pinned product story. */
+/** A product's name, story, highlights and link: the text column of its row on the Work section. */
 export function ProjectText({ project: p }: { project: Project }) {
   return (
     <>
@@ -30,7 +30,7 @@ export function ProjectText({ project: p }: { project: Project }) {
   )
 }
 
-/** The coloured body of a product's browser window: logo, name, summary and platforms */
+/** The coloured body of a product's browser window: logo, name, summary and platforms (which pop in as it arrives) */
 export function WindowBody({ project: p, ...rest }: { project: Project } & HTMLAttributes<HTMLDivElement>) {
   return (
     <div className="hb-window-body" {...rest}>

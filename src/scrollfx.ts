@@ -8,9 +8,9 @@
  *   hero       hero section (headline sweep, text lift, tiles fan)
  *   catchment  the landscape SVG (water rises, reflection ripples with scroll speed)
  *   counts     container whose [data-count] numbers tick up once in view
- *   reveal     container that gets .is-in once in view (credentials badges flip in)
- *   story      the pinned product story
- *   tilt       a product row whose window assembles as it arrives
+ *   reveal     container that gets .is-in once in view
+ *   tilt       a product row whose window assembles, and whose store badges, verifications and social links
+ *              flip and pop in, as it arrives
  *   stack      the studio principles that stack like cards
  *   contact    the contact card that unfolds to full width
  */
@@ -35,14 +35,7 @@ export function startScrollEffects(root: HTMLElement): () => void {
   const sv = (id: string) => land?.querySelector<SVGElement>(`[data-part="${id}"]`)
   const water = sv('water'), gold = sv('gold'), clip = sv('clip'), reflect = sv('reflect'), disp = sv('disp')
   const counts = all('counts')
-  // The credentials strip (Credentials.tsx) opts in by its class, so that file needs no changes
-  const reveals = [...all('reveal'), ...root.querySelectorAll<HTMLElement>('.hb-creds')]
-  const story = one('story')
-  const storyTexts = story ? [...story.querySelectorAll<HTMLElement>('[data-story-text]')] : []
-  const storyBodies = story ? [...story.querySelectorAll<HTMLElement>('[data-story-body]')] : []
-  const storyRail = story ? [...story.querySelectorAll<HTMLElement>('[data-story-rail]')] : []
-  const storyUrl = story?.querySelector<HTMLElement>('[data-story-url]')
-  const storyPhone = story?.querySelector<HTMLElement>('[data-story-phone]')
+  const reveals = all('reveal')
   const tilts = all('tilt')
   const stack = one('stack')
   const cards = stack ? ([...stack.children] as HTMLElement[]) : []
@@ -68,20 +61,6 @@ export function startScrollEffects(root: HTMLElement): () => void {
   let lastY = scrollY
   let vel = 0
   let raf = 0
-  let activeStory = -1
-  let typer = 0
-
-  function typeUrl(s: string) {
-    if (!storyUrl) return
-    clearInterval(typer)
-    let i = 0
-    storyUrl.textContent = ''
-    typer = window.setInterval(() => {
-      storyUrl.textContent = s.slice(0, ++i)
-      if (i >= s.length) clearInterval(typer)
-    }, 38)
-  }
-
   const inView = (r: DOMRect, margin = 0) => r.bottom > -margin && r.top < vh + margin
 
   function frame() {
@@ -112,32 +91,6 @@ export function startScrollEffects(root: HTMLElement): () => void {
         clip.setAttribute('height', (310 - w).toFixed(1))
         reflect.setAttribute('transform', `translate(0 ${(2 * w).toFixed(1)}) scale(1 -1)`)
         disp.setAttribute('scale', (4 + Math.min(speed * 0.9, 26)).toFixed(1))
-      }
-    }
-
-    if (story && story.offsetParent) {
-      const r = story.getBoundingClientRect()
-      const p = clamp(-r.top / (r.height - vh))
-      // Hold each product, then move quickly to the next
-      const raw = clamp(p * 3.2 - 0.6, 0, 2)
-      const base = Math.min(Math.floor(raw), 1)
-      const pos = base + clamp((raw - base - 0.3) / 0.4)
-      storyTexts.forEach((el, i) => {
-        const d = pos - i
-        const o = clamp(1 - Math.abs(d) * 2)
-        el.style.setProperty('--o', o.toFixed(3))
-        el.style.setProperty('--ty', `${(-d * 70).toFixed(1)}px`)
-        el.toggleAttribute('inert', o < 0.5)
-        storyBodies[i]?.style.setProperty('--o', clamp(1 - Math.abs(d)).toFixed(3))
-        storyRail[i]?.style.setProperty('--f', clamp(pos - i + 0.5).toFixed(3))
-      })
-      storyPhone?.style.setProperty('--ph', clamp(1 - pos * 2.2).toFixed(3))
-      const a = Math.round(pos)
-      if (a !== activeStory) {
-        activeStory = a
-        const el = storyTexts[a]
-        typeUrl(el?.dataset.host ?? '')
-        story.style.setProperty('--wash', el?.dataset.colour ?? 'transparent')
       }
     }
 
@@ -177,7 +130,6 @@ export function startScrollEffects(root: HTMLElement): () => void {
   }
   const onResize = () => {
     vh = innerHeight
-    activeStory = -1
     kick()
   }
   addEventListener('scroll', kick, { passive: true })
@@ -188,7 +140,6 @@ export function startScrollEffects(root: HTMLElement): () => void {
     removeEventListener('scroll', kick)
     removeEventListener('resize', onResize)
     cancelAnimationFrame(raf)
-    clearInterval(typer)
     io.disconnect()
     root.classList.remove('fx-on')
   }

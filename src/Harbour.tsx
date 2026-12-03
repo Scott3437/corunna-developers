@@ -1,15 +1,24 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Button } from 'primereact/button'
-import { Chip } from 'primereact/chip'
-import { Tag } from 'primereact/tag'
 import { projects, studio, year } from './content'
 import corunnaMark from './assets/corunna-mark.svg'
+import { Catchment } from './Catchment'
+import { ProductStory } from './ProductStory'
+import { ProjectText, WindowBody } from './ProjectText'
+import { startScrollEffects } from './scrollfx'
 import './harbour.css'
+import './scrollfx.css'
+
+const headline = ['Software', 'people', 'actually', 'use.']
+const contactLine = 'Have an idea, or a question about one of our products?'
 
 /** The site: light and editorial, with lots of white space and each product in its own colours. */
 export function Harbour() {
+  const page = useRef<HTMLDivElement>(null)
+  useEffect(() => (page.current ? startScrollEffects(page.current) : undefined), [])
+
   return (
-    <div className="hb">
+    <div className="hb" ref={page}>
       <header className="hb-bar">
         <a className="hb-logo" href="#top">
           <img className="hb-logo-mark" src={corunnaMark} alt="" />
@@ -23,13 +32,18 @@ export function Harbour() {
           <a href="#studio">Studio</a>
           <Button label="Get in touch" size="small" className="hb-cta" onClick={() => (location.href = `mailto:${studio.email}`)} />
         </nav>
+        <i className="hb-waterline" data-fx="waterline" aria-hidden />
       </header>
 
-      <section className="hb-hero" id="top">
+      <section className="hb-hero" id="top" data-fx="hero">
         <div className="hb-hero-text">
           <p className="hb-eyebrow">{studio.tagline}</p>
-          <h1>
-            Software people <em>actually</em> use.
+          <h1 aria-label={headline.join(' ')}>
+            {headline.map((w, i) => (
+              <span key={w} className="hb-word" style={{ '--n': i } as CSSProperties} aria-hidden>
+                {w === 'actually' ? <em>{w}</em> : w}{' '}
+              </span>
+            ))}
           </h1>
           <p className="hb-lead">{studio.intro}</p>
           <div className="hb-hero-actions">
@@ -50,37 +64,23 @@ export function Harbour() {
         </div>
       </section>
 
+      <Catchment />
+
       <section className="hb-work" id="work">
         <div className="hb-section-head">
           <p className="hb-eyebrow">Our work</p>
           <h2>Three products, built and run in-house</h2>
         </div>
+        <ProductStory />
         {projects.map((p, i) => (
           <article
             key={p.id}
             className={`hb-project${i % 2 ? ' hb-project-flip' : ''}`}
+            data-fx="tilt"
             style={{ '--c': p.colour, '--a': p.accent, '--ink': p.ink } as CSSProperties}
           >
             <div className="hb-project-text">
-              <Tag value={p.category} className="hb-tag" />
-              <h3>{p.name}</h3>
-              <p className="hb-project-summary">{p.summary}</p>
-              <p>{p.description}</p>
-              <ul className="hb-highlights">
-                {p.highlights.map((h) => (
-                  <li key={h}>
-                    <i className="pi pi-check" aria-hidden /> {h}
-                  </li>
-                ))}
-              </ul>
-              <div className="hb-chips">
-                {p.stack.map((s) => (
-                  <Chip key={s} label={s} />
-                ))}
-              </div>
-              <a className="hb-visit p-button" href={p.url} target="_blank" rel="noopener">
-                Visit {p.host} <i className="pi pi-arrow-up-right" aria-hidden />
-              </a>
+              <ProjectText project={p} />
             </div>
             <div className="hb-project-visual">
               <div className="hb-window">
@@ -90,16 +90,7 @@ export function Harbour() {
                   <span />
                   <em>{p.host}</em>
                 </div>
-                <div className="hb-window-body">
-                  <img src={p.logo} alt={`${p.name} logo`} />
-                  <strong>{p.name}</strong>
-                  <span>{p.summary}</span>
-                  <div className="hb-platforms">
-                    {p.platforms.map((pl) => (
-                      <span key={pl}>{pl}</span>
-                    ))}
-                  </div>
-                </div>
+                <WindowBody project={p} />
               </div>
             </div>
           </article>
@@ -111,9 +102,9 @@ export function Harbour() {
           <p className="hb-eyebrow">The studio</p>
           <h2>Small team, whole product</h2>
         </div>
-        <div className="hb-principles">
-          {studio.principles.map((pr) => (
-            <div key={pr.title} className="hb-principle">
+        <div className="hb-principles" data-fx="stack">
+          {studio.principles.map((pr, i) => (
+            <div key={pr.title} className="hb-principle" style={{ '--n': i } as CSSProperties}>
               <i className={pr.icon} aria-hidden />
               <h3>{pr.title}</h3>
               <p>{pr.text}</p>
@@ -122,8 +113,14 @@ export function Harbour() {
         </div>
       </section>
 
-      <section className="hb-contact">
-        <h2>Have an idea, or a question about one of our products?</h2>
+      <section className="hb-contact" data-fx="contact">
+        <h2 aria-label={contactLine}>
+          {contactLine.split(' ').map((w, i) => (
+            <span key={i} data-word aria-hidden>
+              {w}{' '}
+            </span>
+          ))}
+        </h2>
         <a className="p-button p-button-lg hb-contact-btn" href={`mailto:${studio.email}`}>
           <i className="pi pi-envelope" aria-hidden /> {studio.email}
         </a>

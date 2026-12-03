@@ -40,7 +40,7 @@ export interface Project {
   verifications?: Verification[]
 }
 
-export type SocialNetwork = 'facebook' | 'instagram' | 'x' | 'linkedin' | 'youtube' | 'tiktok'
+export type SocialNetwork = 'facebook' | 'instagram' | 'x' | 'linkedin' | 'youtube' | 'tiktok' | 'threads'
 
 export const networkNames: Record<SocialNetwork, string> = {
   facebook: 'Facebook',
@@ -49,6 +49,7 @@ export const networkNames: Record<SocialNetwork, string> = {
   linkedin: 'LinkedIn',
   youtube: 'YouTube',
   tiktok: 'TikTok',
+  threads: 'Threads',
 }
 
 export interface SocialLink {
@@ -61,12 +62,11 @@ export interface StoreListing {
   url?: string
 }
 
-/** A verification the product holds. Neither Google's nor Microsoft's programs publish badge artwork, and their logos
- * may not be used to imply endorsement, so these show as text with a neutral icon. */
+/** A verification the product holds, shown with the verifier's own mark (full colour, unaltered) beside a factual line */
 export interface Verification {
   title: string
   detail: string
-  icon: string
+  by: 'google' | 'microsoft'
 }
 
 /** Google's official "Get it on Google Play" badge, served by Google (https://play.google.com/intl/en_us/badges/) */
@@ -93,10 +93,10 @@ export const projects: Project[] = [
     socials: [
       { network: 'facebook', url: 'https://www.facebook.com/chantelloapp' },
       { network: 'instagram', url: 'https://www.instagram.com/chantelloapp/' },
-      { network: 'tiktok', url: 'https://www.tiktok.com/@chantelloapp' },
-      { network: 'youtube', url: 'https://www.youtube.com/@chantelloapp' },
-      { network: 'linkedin', url: 'https://www.linkedin.com/company/chantello' },
       { network: 'x', url: 'https://x.com/chantelloapp' },
+      { network: 'linkedin', url: 'https://www.linkedin.com/company/chantello' },
+      { network: 'youtube', url: 'https://www.youtube.com/@chantelloapp' },
+      { network: 'tiktok', url: 'https://www.tiktok.com/@chantelloapp' },
     ],
   },
   {
@@ -118,13 +118,14 @@ export const projects: Project[] = [
     socials: [
       { network: 'facebook', url: 'https://www.facebook.com/sportapply' },
       { network: 'instagram', url: 'https://www.instagram.com/sportapply/' },
-      { network: 'tiktok', url: 'https://www.tiktok.com/@sportapply' },
-      { network: 'youtube', url: 'https://www.youtube.com/@SportApply' },
       { network: 'linkedin', url: 'https://www.linkedin.com/company/sportapply/' },
+      { network: 'youtube', url: 'https://www.youtube.com/@SportApply' },
+      { network: 'tiktok', url: 'https://www.tiktok.com/@sportapply' },
+      { network: 'threads', url: 'https://www.threads.com/@sportapply' },
     ],
     verifications: [
-      { title: 'Google verified', detail: 'Calendar sync passed Google’s app review', icon: 'pi pi-shield' },
-      { title: 'Microsoft verified publisher', detail: 'Checked through Microsoft Partner Center', icon: 'pi pi-verified' },
+      { title: 'Google verified', detail: 'Calendar sync passed Google’s app review', by: 'google' },
+      { title: 'Microsoft verified publisher', detail: 'Checked through Microsoft Partner Center', by: 'microsoft' },
     ],
   },
   {

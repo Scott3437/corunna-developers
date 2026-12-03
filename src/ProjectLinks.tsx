@@ -1,6 +1,6 @@
 import type { Project } from './content'
 import { googlePlayBadge, networkNames } from './content'
-import { SocialIcon } from './SocialIcon'
+import { SocialIcon, VerifierMark } from './SocialIcon'
 import './project-links.css'
 
 /** A product's own store badges, verifications and social channels, shown under its description. */
@@ -25,7 +25,7 @@ export function ProjectLinks({ project: p }: { project: Project }) {
       )}
       {p.verifications?.map((v) => (
         <span key={v.title} className="hb-verified">
-          <i className={v.icon} aria-hidden />
+          <VerifierMark by={v.by} />
           <span>
             <strong>{v.title}</strong>
             <small>{v.detail}</small>
@@ -36,7 +36,7 @@ export function ProjectLinks({ project: p }: { project: Project }) {
         <ul className="hb-socials" aria-label={`${p.name} on social media`}>
           {p.socials.map((s) => (
             <li key={s.network}>
-              <a href={s.url} target="_blank" rel="noopener" aria-label={`${p.name} on ${networkNames[s.network]}`} title={networkNames[s.network]}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={`${p.name} on ${networkNames[s.network]}`} title={networkNames[s.network]}>
                 <SocialIcon network={s.network} />
               </a>
             </li>

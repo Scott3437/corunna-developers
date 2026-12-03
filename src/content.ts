@@ -152,6 +152,7 @@ export const projects: Project[] = [
       { network: 'facebook', url: 'https://www.facebook.com/profile.php?id=61595114597806' },
       { network: 'instagram', url: 'https://www.instagram.com/uguide.fyi/' },
     ],
+    verifications: [{ title: 'Microsoft verified publisher', detail: 'Checked through Microsoft Partner Center', by: 'microsoft' }],
   },
 ]
 

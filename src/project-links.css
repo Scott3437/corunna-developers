@@ -1,0 +1,102 @@
+/* Each product's own store badges, verifications and social links. */
+.hb-proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 24px;
+}
+.hb-store-badge {
+  display: inline-flex;
+  margin: -8px -10px;
+}
+.hb-store-badge img {
+  height: 56px;
+  width: auto;
+}
+.hb-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.hb-verified i {
+  color: var(--c, var(--navy));
+  font-size: 18px;
+}
+.hb-verified span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.hb-verified strong {
+  font-size: 13px;
+}
+.hb-verified small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hb-store-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px dashed #b9b4a8;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.hb-store-soon i {
+  font-size: 18px;
+}
+.hb-store-soon span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.hb-store-soon small {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hb-store-soon strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+.hb-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hb-socials a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink, var(--navy));
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.hb-socials a:hover,
+.hb-socials a:focus-visible {
+  transform: translateY(-2px) scale(1.06);
+  background: var(--c, var(--navy));
+  border-color: var(--c, var(--navy));
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-socials a {
+    transition: none;
+  }
+}

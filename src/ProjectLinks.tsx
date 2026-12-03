@@ -1,11 +1,11 @@
 import type { Project } from './content'
 import { googlePlayBadge, networkNames } from './content'
 import { SocialIcon } from './SocialIcon'
-import './credentials.css'
+import './project-links.css'
 
-/** A product's app store badges and social channels, shown under its description. */
+/** A product's own store badges, verifications and social channels, shown under its description. */
 export function ProjectLinks({ project: p }: { project: Project }) {
-  if (!p.stores?.length && !p.socials?.length) return null
+  if (!p.stores?.length && !p.socials?.length && !p.verifications?.length) return null
   return (
     <div className="hb-proj-links">
       {p.stores?.map((s) =>
@@ -23,6 +23,15 @@ export function ProjectLinks({ project: p }: { project: Project }) {
           </span>
         ) : null,
       )}
+      {p.verifications?.map((v) => (
+        <span key={v.title} className="hb-verified">
+          <i className={v.icon} aria-hidden />
+          <span>
+            <strong>{v.title}</strong>
+            <small>{v.detail}</small>
+          </span>
+        </span>
+      ))}
       {p.socials?.length ? (
         <ul className="hb-socials" aria-label={`${p.name} on social media`}>
           {p.socials.map((s) => (

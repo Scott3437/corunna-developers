@@ -4,7 +4,6 @@ import { Chip } from 'primereact/chip'
 import { Tag } from 'primereact/tag'
 import { projects, studio, year } from './content'
 import corunnaMark from './assets/corunna-mark.svg'
-import { Credentials } from './Credentials'
 import { ProjectLinks } from './ProjectLinks'
 import './harbour.css'
 
@@ -51,8 +50,6 @@ export function Harbour() {
           ))}
         </div>
       </section>
-
-      <Credentials />
 
       <section className="hb-work" id="work">
         <div className="hb-section-head">

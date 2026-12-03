@@ -377,4 +377,10 @@
   .hb-highlights {
     grid-template-columns: 1fr;
   }
+  .hb .hb-contact-btn.p-button {
+    max-width: 100%;
+    font-size: 15px;
+    padding-inline: 16px;
+    overflow-wrap: anywhere;
+  }
 }

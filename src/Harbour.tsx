@@ -3,6 +3,7 @@ import { Button } from 'primereact/button'
 import { Chip } from 'primereact/chip'
 import { Tag } from 'primereact/tag'
 import { projects, studio, year } from './content'
+import corunnaMark from './assets/corunna-mark.svg'
 import './harbour.css'
 
 /** The site: light and editorial, with lots of white space and each product in its own colours. */
@@ -11,10 +12,11 @@ export function Harbour() {
     <div className="hb">
       <header className="hb-bar">
         <a className="hb-logo" href="#top">
-          <span className="hb-logo-mark" aria-hidden>
-            C
+          <img className="hb-logo-mark" src={corunnaMark} alt="" />
+          <span className="hb-logo-text">
+            <strong>Corunna</strong>
+            <small>Developers</small>
           </span>
-          Corunna Developers
         </a>
         <nav className="hb-nav" aria-label="Main">
           <a href="#work">Work</a>

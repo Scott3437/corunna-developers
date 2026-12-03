@@ -2,6 +2,7 @@ import { Chip } from 'primereact/chip'
 import { Tag } from 'primereact/tag'
 import type { CSSProperties, HTMLAttributes } from 'react'
 import type { Project } from './content'
+import { ProjectLinks } from './ProjectLinks'
 
 /** A product's name, story, highlights and link: the text column of its row on the Work section. */
 export function ProjectText({ project: p }: { project: Project }) {
@@ -23,6 +24,7 @@ export function ProjectText({ project: p }: { project: Project }) {
           <Chip key={s} label={s} />
         ))}
       </div>
+      <ProjectLinks project={p} />
       <a className="hb-visit p-button" href={p.url} target="_blank" rel="noopener">
         Visit {p.host} <i className="pi pi-arrow-up-right" aria-hidden />
       </a>

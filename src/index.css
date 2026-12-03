@@ -1,0 +1,85 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Preview only: the bar for switching between the design options */
+.design-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  background: rgba(17, 17, 27, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  max-width: calc(100vw - 24px);
+}
+.design-switcher-label {
+  color: #c9c9d6;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.design-switcher .p-selectbutton .p-button {
+  background: transparent;
+  border: 0;
+  color: #e7e7f0;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 999px !important;
+  white-space: nowrap;
+}
+.design-switcher .p-selectbutton .p-button.p-highlight {
+  background: #ffffff;
+  color: #11111b;
+}
+.design-switcher .p-selectbutton .p-button:focus-visible {
+  box-shadow: 0 0 0 2px #8b8bff;
+}
+@media (max-width: 520px) {
+  .design-switcher-label {
+    display: none;
+  }
+  .design-switcher .p-selectbutton .p-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+.design-switcher .p-selectbutton {
+  display: flex;
+  flex-wrap: nowrap;
+}

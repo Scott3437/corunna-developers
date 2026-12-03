@@ -98,6 +98,10 @@ export const projects: Project[] = [
       { network: 'youtube', url: 'https://www.youtube.com/@chantelloapp' },
       { network: 'tiktok', url: 'https://www.tiktok.com/@chantelloapp' },
     ],
+    verifications: [
+      { title: 'Google verified', detail: 'Sign in with Google brand verified', by: 'google' },
+      { title: 'Microsoft verified publisher', detail: 'Checked through Microsoft Partner Center', by: 'microsoft' },
+    ],
   },
   {
     id: 'sportapply',

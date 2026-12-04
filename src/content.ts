@@ -1,7 +1,7 @@
 import chantelloMark from './assets/chantello-mark.svg'
 import sportapplyCrest from './assets/sportapply-crest.svg'
 import uguideMark from './assets/uguide-mark.svg'
-import rallyreignIcon from './assets/rallyreign-icon.svg'
+import rallyreignIcon from './assets/rallyreign-icon.png'
 
 /** The studio and what it has built. Every design shows this same content. */
 export const studio = {
@@ -160,15 +160,15 @@ export const projects: Project[] = [
     url: 'https://corunnadevelopers.com/rallyreign',
     host: 'corunnadevelopers.com/rallyreign',
     logo: rallyreignIcon,
-    // From the game's "Toybox Frontier" palette: team teal, star gold and charcoal outline
+    // From the game's app icon and "Toybox Frontier" palette: team teal, meadow green and charcoal outline
     colour: '#0F6E6E',
-    accent: '#F2B632',
+    accent: '#8DBF5A',
     ink: '#2E2E38',
     category: 'Squad strategy game',
-    summary: 'Squad battles. Rebuild the town.',
+    summary: 'Rally your squad, rule the map.',
     description:
-      'Lead your squad through the gates, smash the enemy outpost and rebuild a frontier town the storm left behind. Short battles, real progress, no paid random rewards.',
-    highlights: ['One-finger battles in 1 to 2 minutes', 'Rebuild your frontier town', 'Heroes at fixed prices, never a random pull', 'No loot boxes or gacha'],
+      'Steer your squad through the gates, smash the storm-born scrap robots and rebuild your base. Join an alliance to beat bosses and hold the map. No paid random rewards.',
+    highlights: ['Quick one-finger squad battles', 'Build and upgrade your base', 'Alliances, bosses and a shared map', 'No loot boxes or gacha'],
     platforms: ['iPhone', 'Android'],
     stack: ['Unity', 'Supabase'],
     stores: [{ store: 'google-play' }, { store: 'app-store' }],

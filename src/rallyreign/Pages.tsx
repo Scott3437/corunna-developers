@@ -47,8 +47,8 @@ export function Support() {
     >
       <h2>Frequently asked questions</h2>
       <Faq q="Where do I find my player ID?">
-        Open <b>Settings</b> in the game. Your player ID is shown under <b>Account</b>, and you can tap it to copy it. Including it in an email helps us
-        find your account quickly.
+        Tap <b>More</b> in the game. Your Player ID is shown there, and you can tap it to copy it. Including it in an email helps us find your
+        account quickly.
       </Faq>
       <Faq q="I'm playing as a guest. How do I keep my progress?">
         A guest (anonymous) account saves to the cloud, but it is tied to the current install. If you delete the game or change devices, a guest
@@ -408,63 +408,39 @@ export function DeleteAccount() {
   return (
     <Layout
       page="delete-account"
-      title="Delete your account"
+      title="Delete your Rallyreign account"
       intro={
         <p>
-          You can delete your Rallyreign account and its data at any time, from inside the game or by emailing us. Rallyreign is published by {P}.
-          Deleting your account is permanent: your progress, purchases and alliance membership can't be restored afterwards.
+          Rallyreign is published by {P} (ABN {game.abn}).
         </p>
       }
     >
-      <h2>Option 1: in the game</h2>
-      <ol>
-        <li>Open Rallyreign and tap <b>Settings</b>.</li>
-        <li>
-          Go to <b>Account</b> and tap <b>Delete account</b>.
-        </li>
-        <li>Confirm. Your account is closed straight away and you are signed out.</li>
-      </ol>
-      <p>This works for both guest accounts and accounts linked to an email.</p>
-
-      <h2>Option 2: by email</h2>
+      <h2>In the game (fastest)</h2>
       <p>
-        If you no longer have the game installed, email <Email /> with the subject <b>Delete my Rallyreign account</b>. Send it from the email
-        address linked to your account, or include your player ID if you played as a guest. We may ask you to confirm the request before we delete
-        anything, and we will reply to confirm once it's done.
+        Open Rallyreign, tap <b>More</b>, then <b>Delete account</b>, then <b>Delete forever</b>. Your account is deleted straight away.
       </p>
 
-      <h2>What gets deleted</h2>
-      <ul>
-        <li>Your account, sign-in details, email address and player name</li>
-        <li>Your cloud save: progress, resources, items and achievements</li>
-        <li>Your alliance membership and the alliance chat messages you sent</li>
-        <li>Analytics and diagnostic data linked to your account ID</li>
-        <li>Your settings, age check answer and consent choices</li>
-      </ul>
-
-      <h2>What we keep, and for how long</h2>
-      <ul>
-        <li>
-          <b>Purchase records</b> (item, price, date and order ID) for 7 years, because Australian tax law requires it. They are no longer linked to
-          a playable account.
-        </li>
-        <li>
-          <b>Records of serious breaches of our terms</b>, such as cheating or abuse, for up to 12 months, to stop banned players returning.
-        </li>
-        <li>
-          <b>Backups</b>, which are overwritten within 30 days.
-        </li>
-        <li>Statistics that have been made anonymous and can't identify you.</li>
-      </ul>
-
-      <h2>How long it takes</h2>
+      <h2>Without the game</h2>
       <p>
-        We delete your data within 30 days of your request, and it is gone from backups within a further 30 days. Deleting the game from your device
-        does <b>not</b> delete your account, and doesn't cancel any subscriptions you have with Apple or Google.
+        Email <Email /> with the subject <b>“Delete my Rallyreign account”</b> and your Player ID (in the game under <b>More</b>; tap it to copy). If
+        you can't open the game any more, send the order number from your App Store or Google Play receipt instead. We delete the account within 7
+        days and confirm by email.
       </p>
+
+      <h2>What we delete</h2>
       <p>
-        To ask for some of your data to be deleted without closing your account, email <Email />. See our <a href="/rallyreign/privacy">privacy
-        policy</a> for more.
+        Your game progress and cloud save, your age answer and spending limit, your player name, your alliance membership and chat messages, and
+        gameplay analytics. Deleting can't be undone.
+      </p>
+
+      <h2>What we keep</h2>
+      <p>
+        A record of each purchase (product, price, date and store transaction number) without your Player ID, for 7 years, because refund handling,
+        tax and consumer law require it. Purchases can't be restored to a new account.
+      </p>
+
+      <p className="rr-questions">
+        Questions: <Email /> · <a href="/rallyreign/privacy">Privacy policy</a>
       </p>
     </Layout>
   )

@@ -52,4 +52,4 @@ Then Custom domains → `corunnadevelopers.com` once the owner says to switch it
 `rallyreign/*.html` are the public pages the App Store and Google Play link to (`/rallyreign/privacy`, `/terms`,
 `/support`, `/delete-account`). Their content is in `src/rallyreign/`, and `npm run build` prerenders it into static
 HTML (`scripts/prerender.mjs`), so each URL works on a fresh visit without JavaScript. Keep those URLs stable.
-`public/app-ads.txt` is served at `/app-ads.txt` for AdMob.
+`public/app-ads.txt` is served at `/app-ads.txt` for AdMob (Rallyreign's publisher line).

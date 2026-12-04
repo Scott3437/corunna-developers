@@ -6,15 +6,13 @@ import { game, pages, type PageId } from './game'
 interface Props {
   page: PageId
   title: string
-  /** Shows the "pending legal review" notice under the title */
-  draft?: boolean
   updated?: string
   intro?: ReactNode
   children: ReactNode
 }
 
 /** The Harbour look for a Rallyreign info page: the studio header, a readable column of text and the footer. */
-export function Layout({ page, title, draft, updated, intro, children }: Props) {
+export function Layout({ page, title, updated, intro, children }: Props) {
   return (
     <div className="hb rr">
       <header className="hb-bar">
@@ -46,15 +44,6 @@ export function Layout({ page, title, draft, updated, intro, children }: Props) 
         <p className="hb-eyebrow">{game.name}</p>
         <h1>{title}</h1>
         {updated && <p className="rr-updated">Last updated {updated}</p>}
-        {draft && (
-          <div className="rr-draft" role="note">
-            <i className="pi pi-exclamation-triangle" aria-hidden />
-            <div>
-              <strong>Draft – pending legal review</strong>
-              <span>This document is a draft and may change before it is final. If you have a question about it, email {studio.email}.</span>
-            </div>
-          </div>
-        )}
         {intro && <div className="rr-intro">{intro}</div>}
         <article className="rr-body">{children}</article>
       </main>

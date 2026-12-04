@@ -1,0 +1,211 @@
+/* Rallyreign's info pages: the Harbour design, set as a single readable column. */
+.rr {
+  padding-bottom: 0;
+}
+.rr .hb-nav .rr-bar-mail {
+  color: #fff;
+  background: var(--navy);
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+.rr-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px clamp(16px, 5vw, 32px) 72px;
+}
+.rr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+.rr-tabs a {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.rr-tabs a:hover {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+.rr-tabs a[aria-current='page'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.rr h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+}
+.rr-updated {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.rr-draft {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  border: 1px solid #e7b77f;
+  border-left: 5px solid #b2672a;
+  border-radius: 12px;
+  background: #fdf3e7;
+  color: #6b3a12;
+  line-height: 1.5;
+}
+.rr-draft i {
+  margin-top: 3px;
+  color: #b2672a;
+}
+.rr-draft strong {
+  display: block;
+  font-size: 16px;
+  color: #6b3a12;
+}
+.rr-draft span {
+  font-size: 15px;
+}
+.rr-intro {
+  font-size: clamp(17px, 2vw, 19px);
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.rr-body {
+  line-height: 1.7;
+  font-size: 16px;
+  color: #2c3345;
+}
+.rr-body h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin: 44px 0 12px;
+  color: var(--navy);
+}
+.rr-body h3 {
+  font-size: 18px;
+  margin: 24px 0 6px;
+  color: var(--navy);
+}
+.rr-body p,
+.rr-body ul,
+.rr-body ol {
+  margin: 0 0 14px;
+}
+.rr-body li {
+  margin-bottom: 6px;
+}
+.rr-body a,
+.rr-intro a,
+.rr-draft a {
+  color: #8a4f1f;
+  overflow-wrap: anywhere;
+}
+.rr-body b {
+  color: var(--navy);
+}
+.rr-body address {
+  font-style: normal;
+}
+.rr-body code {
+  font-size: 0.9em;
+  background: #f3f2ee;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.rr-faq {
+  border-bottom: 1px solid var(--line);
+}
+.rr-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  font-weight: 600;
+  color: var(--navy);
+}
+.rr-faq summary::-webkit-details-marker {
+  display: none;
+}
+.rr-faq summary::after {
+  content: '+';
+  font-size: 20px;
+  line-height: 1;
+  color: #b2672a;
+}
+.rr-faq[open] summary::after {
+  content: '–';
+}
+.rr-faq p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+.rr-cards {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.rr-body .rr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--navy);
+  box-shadow: 0 6px 24px rgba(20, 33, 61, 0.05);
+}
+.rr-card:hover {
+  border-color: var(--navy);
+}
+.rr-card i {
+  font-size: 20px;
+  color: #b2672a;
+}
+.rr-card strong {
+  font-size: 18px;
+}
+.rr-card span {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.rr .hb-footer {
+  border-top: 1px solid var(--line);
+}
+.rr .hb-footer a {
+  text-decoration: none;
+}
+@media (max-width: 860px) {
+  .rr .hb-nav .rr-bar-mail {
+    display: inline-block;
+  }
+}
+@media (max-width: 560px) {
+  .rr-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .hb-bar,
+  .rr-tabs {
+    display: none;
+  }
+  .rr-faq p {
+    display: block;
+  }
+}

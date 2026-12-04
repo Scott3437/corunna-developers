@@ -112,7 +112,6 @@ export function Privacy() {
     <Layout
       page="privacy"
       title="Privacy policy"
-      draft
       updated={game.updated}
       intro={
         <p>
@@ -275,7 +274,6 @@ export function Terms() {
     <Layout
       page="terms"
       title="Terms of service"
-      draft
       updated={game.updated}
       intro={
         <p>

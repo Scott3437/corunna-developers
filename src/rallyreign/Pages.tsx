@@ -40,55 +40,54 @@ export function Support() {
       title="Support"
       intro={
         <p>
-          Need a hand? Email <Email /> and a real person will get back to you, usually within two business days (Melbourne time). Please include your
-          device, the game version and your player ID if you can.
+          Need a hand? Email <Email /> and a real person will get back to you. Please include your Player ID (in the game, tap <b>More</b>; tap
+          the ID to copy it), your device and what happened.
         </p>
       }
     >
       <h2>Frequently asked questions</h2>
-      <Faq q="Where do I find my player ID?">
+      <Faq q="Where do I find my Player ID?">
         Tap <b>More</b> in the game. Your Player ID is shown there, and you can tap it to copy it. Including it in an email helps us find your
         account quickly.
       </Faq>
-      <Faq q="I'm playing as a guest. How do I keep my progress?">
-        A guest (anonymous) account saves to the cloud, but it is tied to the current install. If you delete the game or change devices, a guest
-        account can't be recovered. To keep it safe, open <b>Settings → Account</b> and link an email address.
-      </Faq>
-      <Faq q="How do I move my progress to a new phone?">
-        Link your account to an email address on the old device, then sign in with the same email on the new one. Your cloud save loads
-        automatically. Progress moves between iOS and Android too.
+      <Faq q="Do I need an account to play?">
+        No. The game creates an account for you automatically the first time you open it, and saves your progress to the cloud. We don't ask for
+        your name or email to play.
       </Faq>
       <Faq q="I bought something and didn't get it.">
-        First, restart the game while connected to the internet, because purchases are confirmed with Apple or Google before they are delivered. If
-        it still hasn't arrived, use <b>Restore purchases</b> in Settings, then email us with your player ID and the order number from your receipt
-        (it starts with <code>GPA.</code> on Google Play, or find it in your Apple purchase history).
+        Purchases are checked with Apple or Google before they are delivered, so make sure you are online and restart the game. If it still
+        hasn't arrived, email us with your Player ID and the order number from your App Store or Google Play receipt, and we'll fix it.
       </Faq>
       <Faq q="How do I get a refund?">
-        Payments are handled by Apple and Google, so refunds are too. On iPhone or iPad, go to{' '}
-        <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. On Android, see{' '}
-        <a href="https://support.google.com/googleplay/answer/2479637">Google Play's refund page</a>. Nothing here limits your rights under the
-        Australian Consumer Law or other consumer laws that apply to you.
+        Payments go through Apple or Google, so refunds are handled under their policies: on iPhone or iPad at{' '}
+        <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, and on Android at{' '}
+        <a href="https://play.google.com/store/account">play.google.com/store/account</a>. If a refund is given, the refunded items or Crystals are
+        removed from your account. Nothing here limits your rights under the Australian Consumer Law or other consumer laws that apply to you.
       </Faq>
       <Faq q="Are there loot boxes?">
-        No. Everything sold in Rallyreign shows exactly what you get before you pay. There are no paid random rewards.
+        No. Nothing you buy with money or Crystals gives a random reward. Every item shows exactly what you get, with its real-money price, before
+        you buy. Heroes have a fixed price in shards and are never a random pull.
       </Faq>
-      <Faq q="How do I change my ad and tracking choices?">
-        Rewarded ads are optional: you only see one when you choose to watch it for a reward. In the EU, UK and some other regions you can change
-        your ad consent at any time from <b>Settings → Privacy</b>. On iPhone and iPad you can change tracking permission in the iOS Settings app
-        under <b>Privacy &amp; Security → Tracking</b>.
+      <Faq q="How do I control spending?">
+        Set a monthly spending limit in the game. Lowering it works at once; raising or removing it takes effect after 24 hours. Your purchase
+        history is in the game too. Players under 13 can't buy anything, and players aged 13 to 15 need a parent's approval.
+      </Faq>
+      <Faq q="How do I change my ad choices?">
+        Reward ads are optional: you only see one when you choose to watch it for a reward. You can opt out of personalised ads in the game's
+        settings, and in your phone's settings (iOS: Privacy &amp; Security › Tracking; Android: Ads › Delete advertising ID).
       </Faq>
       <Faq q="Someone is being abusive in alliance chat.">
-        Press and hold their message and choose <b>Report</b>, or email us with their player name and the time it happened. You can also block a
-        player so you no longer see their messages. We review reports and act on breaches of our <a href="/rallyreign/terms">terms</a>.
+        Report the message, and block the player to hide their messages for you. Messages reported by three different players are hidden
+        automatically, and alliance officers can hide messages and mute members. You can also email us with the player's name and the time.
       </Faq>
       <Faq q="How do I delete my account?">
-        You can delete it in the game, or ask us by email. See <a href="/rallyreign/delete-account">Delete your account</a> for the steps and what
-        gets deleted.
+        In the game, tap <b>More</b>, then <b>Delete account</b>, then <b>Delete forever</b>. Or ask us by email. See{' '}
+        <a href="/rallyreign/delete-account">Delete your account</a> for what is deleted and what we keep.
       </Faq>
 
       <h2>Contact</h2>
       <address>
-        {P}
+        {P} (ABN {game.abn})
         <br />
         {game.address}
         <br />
@@ -115,156 +114,174 @@ export function Privacy() {
       updated={game.updated}
       intro={
         <p>
-          This policy explains how {P} (“we”, “us”) collects, uses, shares and protects personal information when you play Rallyreign on iOS or
-          Android. We are the controller of your personal information. We collect what the game needs to work, we never sell your personal
-          information, and we don't sell anything to children.
+          Rallyreign (the “Game”) is published by {P} (ABN {game.abn}), an Australian company (“we”, “us”). This policy explains what we collect
+          when you play, why, who we share it with and the choices you have. It applies worldwide.
         </p>
       }
     >
-      <h2>1. Who we are</h2>
       <p>
-        {P}, {game.address}. Email <Email /> for any privacy question or request.
+        <b>Contact:</b> <Email />
+        <br />
+        <b>Postal address:</b> {game.address}
       </p>
 
-      <h2>2. What we collect</h2>
-      <h3>Your account</h3>
+      <h2>1. What we collect</h2>
       <ul>
         <li>
-          <b>Guest (anonymous) sign-in:</b> a random account ID created when you first play. It doesn't include your name or email.
+          <b>Player ID:</b> a random account number created when you first open the Game. We do not ask for your name or email to play. We use
+          it to run your account and keep your progress.
         </li>
         <li>
-          <b>Email sign-in:</b> your email address and an encrypted password or one-time login link, if you choose to link an email.
-        </li>
-        <li>Your player name, the answer you give to the age check, and your settings.</li>
-      </ul>
-      <h3>Your game</h3>
-      <ul>
-        <li>Your cloud save: progress, resources, items and achievements, so you can continue on another device.</li>
-        <li>Alliance membership and the messages you send in alliance chat, which other members of your alliance can read.</li>
-        <li>Reports you make about other players, and reports others make about you.</li>
-      </ul>
-      <h3>Purchases</h3>
-      <p>
-        When you buy something, Apple or Google processes the payment. We never receive your card or bank details. We receive and keep a record of
-        the purchase (the item, price, currency, date, order or transaction ID and store receipt) and verify it with Apple or Google before
-        delivering the item.
-      </p>
-      <h3>Analytics and diagnostics</h3>
-      <p>
-        We collect information about how the game is used and how it performs: gameplay events (such as levels reached and features used), session
-        length, crashes and errors, device model, operating system, game version, language and approximate country (from your IP address). We use
-        it to fix problems, balance the game and decide what to build next. It is linked to your account ID, not to your name.
-      </p>
-      <h3>Advertising</h3>
-      <p>
-        Rallyreign offers optional rewarded ads through Google AdMob: you choose to watch an ad in return for an in-game reward. To show and measure
-        ads, Google may collect your device's advertising identifier (on iOS, only if you allow tracking), IP address, device information and
-        interactions with ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use
-        its services</a>.
-      </p>
-
-      <h2>3. Your choices about ads and tracking</h2>
-      <ul>
-        <li>
-          <b>EU, UK and Switzerland:</b> before any ad is shown we ask for your consent using Google's consent tool (a certified consent management
-          platform). If you don't consent, you may still see non-personalised or limited ads. You can change your choice at any time in{' '}
-          <b>Settings → Privacy</b>.
+          <b>Email address</b>, only if you choose to link one, so you can recover your account on another device.
         </li>
         <li>
-          <b>iPhone and iPad:</b> we ask for permission through Apple's App Tracking Transparency prompt before your advertising identifier is used
-          for tracking. If you say no, ads are not personalised using that identifier. You can change this in iOS Settings → Privacy &amp; Security
-          → Tracking.
+          <b>Game progress:</b> buildings, levels, heroes, items and settings, saved to the cloud so your progress survives a new phone.
         </li>
         <li>
-          <b>Android:</b> you can reset or delete your advertising ID in your device's settings (Settings → Privacy → Ads, or Google → Ads).
+          <b>Birth month and year, and store country:</b> asked the first time you try to buy something or use free-text chat, to apply age
+          rules: no purchases and quick chat only under 13, parent approval for purchases under 16, and stricter defaults for under-18s in the
+          EU/EEA.
         </li>
-        <li>Rewarded ads are always optional. You never have to watch one to play.</li>
-      </ul>
-
-      <h2>4. How we use your information</h2>
-      <ul>
-        <li>To run the game: create and secure your account, save your progress and run alliances and chat.</li>
-        <li>To deliver purchases, verify them with Apple or Google, and keep records we must keep by law.</li>
-        <li>To show optional rewarded ads and give you the reward.</li>
-        <li>To keep the game fair and safe: prevent cheating and fraud, moderate chat and act on reports.</li>
-        <li>To understand and improve the game, using analytics and crash reports.</li>
-        <li>To answer you when you contact support.</li>
+        <li>
+          <b>Alliance activity:</b> your player name, alliance membership, the messages you send in alliance chat (which other members can read),
+          help requests, and reports and blocks you make or receive. We use it to run alliances and keep chat safe.
+        </li>
+        <li>
+          <b>Purchase records:</b> product, price, currency, store transaction ID, date and refunds, to deliver what you paid for, check receipts
+          with Apple or Google, enforce your spending limit, show your purchase history, handle refunds and meet tax law.
+        </li>
+        <li>
+          <b>Spending limit</b> you set, to block purchases above it.
+        </li>
+        <li>
+          <b>Basic technical data:</b> device type, operating system, app version and IP address (in server logs), for security, fraud
+          prevention and fixing problems.
+        </li>
       </ul>
       <p>
-        If you are in the EU, UK or a similar jurisdiction, our legal bases are: performing our contract with you (running the game and your
-        purchases); our legitimate interests (security, fairness, moderation, analytics and improving the game); your consent (personalised ads
-        and, where required, tracking); and complying with the law (tax and accounting records).
+        We do not collect your precise location, contacts, photos, microphone or camera. Payments are handled by Apple or Google.{' '}
+        <b>We never see your card or bank details.</b>
       </p>
-
-      <h2>5. Children and the age check</h2>
       <p>
-        Rallyreign asks your age before you play. If you tell us you are under 13 (or under the age of digital consent where you live), we treat
-        you as a child: we only show non-personalised ads, we don't ask to track you, we don't use your information for marketing, and in-app
-        purchases are not offered to you. We don't knowingly collect more personal information from a child than the game needs to run. If you
-        think a child has given us personal information they shouldn't have, email <Email /> and we will delete it.
+        <b>Ads.</b> The Game shows optional reward ads through Google AdMob that you choose to watch. Google may collect your device's advertising
+        ID, IP address and ad interactions to show and measure ads (see{' '}
+        <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>). We only allow personalised ads if
+        you are 13 or older (16 or older in the EU/EEA, UK and other places that require it) and, where the law requires, after you agree: in the
+        EU/EEA and UK we ask through Google's consent message, and on iPhone and iPad through Apple's App Tracking Transparency prompt. You can opt
+        out of personalised ads in the Game's settings and in your phone settings (iOS: Tracking; Android: Ads › Delete advertising ID).
+      </p>
+      <p>
+        <b>Analytics.</b> We measure how the Game is played (for example, which levels are hard and how long sessions last) to improve it.
+        Analytics data is stored with our backend host, tied to your Player ID, not your name.
       </p>
 
-      <h2>6. Who we share it with</h2>
-      <p>We share personal information only with service providers who help us run the game, and only for that purpose:</p>
+      <h2>2. Why we're allowed to use it (EU/EEA and UK)</h2>
       <ul>
         <li>
-          <b>Supabase</b> hosts our accounts, database and cloud saves on servers in Seoul, South Korea.
+          <b>Contract:</b> running your account, saving progress, alliances and chat, delivering purchases.
         </li>
         <li>
-          <b>Apple</b> and <b>Google</b> process payments and verify purchases.
+          <b>Legal obligation:</b> age checks for purchases, tax and consumer-law records.
         </li>
         <li>
-          <b>Google (AdMob)</b> serves rewarded ads and manages ad consent.
+          <b>Legitimate interests:</b> security, fraud prevention, chat moderation, fixing bugs, improving the Game.
         </li>
-        <li>Our analytics and crash reporting providers, who process usage and diagnostic data for us.</li>
+        <li>
+          <b>Consent:</b> personalised ads, and analytics where consent is required. You can withdraw it any time in settings.
+        </li>
       </ul>
-      <p>
-        Other players see your player name, alliance and the messages you send in alliance chat. We may also disclose information if the law
-        requires it, to protect players or the public, or as part of a sale or restructure of our business (in which case this policy continues to
-        apply). We do not sell your personal information and we do not share it for cross-context behavioural advertising except through the ad
-        choices described above.
-      </p>
 
-      <h2>7. Where your information is stored</h2>
+      <h2>3. Who we share it with</h2>
       <p>
-        We are based in Australia. Your game data is stored in South Korea, and our providers (including Apple and Google) may process it in the
-        United States and other countries. Where the law requires it, we rely on safeguards such as the providers' standard contractual clauses
-        and take reasonable steps to make sure they protect your information to a standard comparable to the Australian Privacy Principles.
+        We do not sell your personal information, and we don't share it for cross-context behavioural advertising except through the ad network
+        described above, and only with your consent where required.
       </p>
-
-      <h2>8. How long we keep it</h2>
       <ul>
-        <li>Your account, cloud save and chat messages: while your account exists. We delete them when you delete your account.</li>
-        <li>Guest accounts that haven't been used for 24 months may be deleted.</li>
-        <li>Purchase records: 7 years, as Australian tax law requires, even after you delete your account.</li>
-        <li>Analytics and crash data: up to 26 months, then deleted or made anonymous.</li>
-        <li>Support emails: up to 2 years after we resolve your request.</li>
+        <li>
+          <b>Supabase, Inc.</b> (our backend host) stores accounts, saves, age answers, alliance data, analytics and purchase records on servers in
+          Seoul, South Korea (AWS ap-northeast-2).
+        </li>
+        <li>
+          <b>Apple</b> and <b>Google</b> process payments and confirm receipts. Their own policies apply.
+        </li>
+        <li>
+          <b>Google (AdMob)</b> serves reward ads and asks for ad consent. See section 1.
+        </li>
+        <li>
+          <b>Other players</b> see your player name, alliance and the messages you send in alliance chat.
+        </li>
+        <li>
+          <b>Authorities</b>, only when the law requires it.
+        </li>
+      </ul>
+      <p>
+        <b>Overseas transfers.</b> Your data is stored in South Korea and our service providers may process it in other countries, including the
+        United States. For people in the EU/EEA and UK we rely on the European Commission's adequacy decision for South Korea and on Standard
+        Contractual Clauses with providers elsewhere. For Australians, we take reasonable steps so overseas recipients handle your information
+        consistently with the Australian Privacy Principles.
+      </p>
+
+      <h2>4. Children</h2>
+      <p>
+        The Game is not directed at children under 13. We do not knowingly collect more than the Player ID and game progress from a child under
+        13. If a player tells us they are under 13 when asked for their age, <b>purchases and personalised ads are switched off</b> and alliance
+        chat is limited to fixed quick-chat phrases. Players aged 13 to 15 need a parent's approval to buy, and under-18s in the EU/EEA have
+        purchases off by default. If you're a parent and think your child has given us personal information, contact us and we will delete it.
+      </p>
+
+      <h2>5. How long we keep it</h2>
+      <ul>
+        <li>Game progress, alliance data, age answer and spending limit: until you delete your account, or after 24 months without signing in.</li>
+        <li>
+          Purchase records: 7 years after the purchase, because tax and consumer law require it. After account deletion we keep only what those
+          laws need, separated from the deleted account.
+        </li>
+        <li>Server logs: up to 90 days.</li>
       </ul>
 
-      <h2>9. Security</h2>
+      <h2>6. Your choices and rights</h2>
+      <p>Wherever you live, you can:</p>
+      <ul>
+        <li>
+          <b>See</b> the data we hold about you, and get a copy.
+        </li>
+        <li>
+          <b>Correct</b> it (for example a wrong age answer: contact support).
+        </li>
+        <li>
+          <b>Delete</b> your account and its data: in the Game at <b>More › Delete account</b>, or by emailing us with your Player ID (shown under
+          More). See <a href="/rallyreign/delete-account">Delete your account</a>.
+        </li>
+        <li>
+          <b>Opt out</b> of personalised ads and, where consent is used, analytics.
+        </li>
+      </ul>
       <p>
-        Data is encrypted in transit and at rest, access is limited to the people who need it, and passwords are stored only as secure hashes. No
-        system is perfectly secure, so if we become aware of a data breach that is likely to cause serious harm, we will tell you and the
-        regulator as the law requires.
+        People in the EU/EEA and UK can also object to or restrict processing, and complain to their local data protection authority. Australians
+        can complain to the Office of the Australian Information Commissioner (<a href="https://www.oaic.gov.au">oaic.gov.au</a>) if we don't
+        resolve a complaint. California residents have the rights above under the CCPA/CPRA; we do not sell personal information as those laws
+        define it.
+      </p>
+      <p>We reply within 30 days. We may ask for your Player ID to confirm the account is yours.</p>
+
+      <h2>7. Security</h2>
+      <p>
+        Data is encrypted in transit (HTTPS). Each player can only read their own records, enforced on the server. Purchases are checked on the
+        server, never trusted from the device. No system is perfectly secure; if a breach is likely to cause serious harm, we will tell affected
+        players and regulators as the law requires.
       </p>
 
-      <h2>10. Your rights</h2>
-      <p>
-        Depending on where you live, you can ask to access, correct, delete or receive a copy of your personal information, object to or restrict
-        how we use it, and withdraw your consent at any time. You can delete your account and data yourself in the game; see{' '}
-        <a href="/rallyreign/delete-account">Delete your account</a>. For anything else, email <Email />. We will reply within 30 days and may
-        need to confirm it's your account first.
-      </p>
-      <p>
-        If you're not happy with how we handle your complaint, you can contact the Office of the Australian Information Commissioner (
-        <a href="https://www.oaic.gov.au">oaic.gov.au</a>), or your local data protection authority if you are in the EU or UK.
-      </p>
+      <h2>8. Changes</h2>
+      <p>If we change this policy in a way that matters, we will update the date above and tell you in the Game.</p>
 
-      <h2>11. Changes to this policy</h2>
-      <p>
-        We will post any changes on this page and update the date at the top. If a change is significant, we will also tell you in the game before
-        it takes effect.
-      </p>
+      <h2>9. Contact</h2>
+      <address>
+        {P} (ABN {game.abn})
+        <br />
+        {game.address}
+        <br />
+        <Email />
+      </address>
     </Layout>
   )
 }
@@ -277,129 +294,145 @@ export function Terms() {
       updated={game.updated}
       intro={
         <p>
-          These terms are an agreement between you and {P} (“we”, “us”) for playing Rallyreign. By downloading or playing the game you agree to them.
-          If you don't agree, please don't play.
+          These terms are an agreement between you and {P} (ABN {game.abn}), an Australian company (“we”, “us”), the publisher of Rallyreign (the
+          “Game”). By playing you agree to them. If you are under 18, a parent or guardian should read them with you.
         </p>
       }
     >
       <h2>1. Who can play</h2>
+      <p>Anyone can download and play. The Game is not made for children under 13.</p>
+      <ul>
+        <li>
+          <b>Under 13:</b> you can play, but you cannot buy anything, you will not see personalised ads, and alliance chat is limited to quick-chat
+          phrases.
+        </li>
+        <li>
+          <b>13 to 15:</b> purchases need a parent or guardian's approval.
+        </li>
+        <li>
+          <b>Under 18 in the EU/EEA:</b> purchases are off by default.
+        </li>
+      </ul>
       <p>
-        You must be old enough to agree to these terms where you live, or have a parent or guardian agree to them for you. If you are under 18, a
-        parent or guardian should review these terms with you and is responsible for your use of the game, including any purchases.
+        We ask your birth month and year the first time you try to buy something or use free-text chat. Please answer truthfully. If we learn an
+        answer was wrong, we may change the account's age settings.
       </p>
 
       <h2>2. Your account</h2>
       <p>
-        You can play with a guest account or link an email address. Keep your login details secure and don't share, sell or transfer your account.
-        A guest account is tied to your device and can't be recovered if the game is deleted, so we recommend linking an email. You are responsible
-        for what happens on your account.
+        The Game creates an account for you automatically. You may link an email address to recover it on another device. Keep your device secure:
+        anyone who can open the Game on your device can use your account. Don't sell, share or transfer your account. You can delete your account
+        at any time (see <a href="/rallyreign/delete-account">Delete your account</a>).
       </p>
 
-      <h2>3. Your licence to play</h2>
+      <h2>3. In-game items and Crystals</h2>
       <p>
-        We give you a personal, non-exclusive, non-transferable, revocable licence to download and play Rallyreign for your own non-commercial
-        entertainment on devices you own or control. We (and our licensors) own the game, its content and its virtual items. You may not copy,
-        modify, reverse engineer or resell the game, except as the law allows.
+        The Game is free to play. You can buy optional items with real money through the App Store or Google Play, including <b>Crystals</b> (the
+        Game's only premium currency), a season pass, a monthly card, fixed bundles, cosmetics and hero shards.
       </p>
-
-      <h2>4. Virtual currency and items</h2>
       <ul>
         <li>
-          Rallyreign may let you buy virtual currency and items with real money through the App Store or Google Play. You can play the whole game
-          without paying.
+          <b>You always know what you get.</b> Nothing you buy with money or Crystals gives a random reward. The contents of every item are shown
+          before you buy, with the real-money price.
         </li>
         <li>
-          <b>Known contents:</b> every purchase shows exactly what you will receive, and its price in your local currency, before you pay. There are
-          no loot boxes or other paid random rewards.
+          <b>A licence, not property.</b> Crystals and items are a limited, personal, non-transferable licence to use them in the Game. They have
+          no cash value, can't be exchanged for money or sold, and can't be moved between accounts.
         </li>
         <li>
-          Virtual currency and items are licensed to you, not sold. They have no real-world value, can't be exchanged for money or anything outside
-          the game, and can't be transferred or traded between accounts.
+          <b>Spending limits.</b> You can set a monthly spending limit in the Game. Lowering it works at once; raising or removing it takes effect
+          after 24 hours. Your purchase history is in the Game.
         </li>
         <li>
-          Purchases are delivered to your account after Apple or Google confirms them. If an item doesn't arrive, contact us (see{' '}
-          <a href="/rallyreign/support">Support</a>) and we will fix it.
+          <b>Monthly card and season pass.</b> The monthly card gives the stated Crystals daily for 30 days from purchase. A season pass covers the
+          stated season only. Neither renews automatically.
         </li>
-        <li>We may change in-game prices and items in future, but not ones you have already bought.</li>
+        <li>
+          <b>Refunds.</b> Purchases are made through Apple or Google, and refunds are handled under their policies: Apple at{' '}
+          <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> and Google at{' '}
+          <a href="https://play.google.com/store/account">play.google.com/store/account</a>. If a purchase didn't arrive or something went wrong,{' '}
+          <a href="/rallyreign/support">contact us</a> and we'll fix it. If a refund is given, we remove the refunded items or Crystals from your
+          account.
+        </li>
+        <li>
+          <b>Prices</b> are set in the store and may include tax. We may change prices for future purchases.
+        </li>
       </ul>
 
-      <h2>5. Payments and refunds</h2>
+      <h2>4. Ads</h2>
       <p>
-        All payments are made through Apple or Google and are subject to their terms. Because they process the payment, refund requests go to
-        them: on iOS through <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, and on Android through{' '}
-        <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a>. If a refund is granted, we may remove the purchased items
-        (or an equivalent amount of currency) from your account. Nothing in these terms excludes, restricts or modifies any right or remedy you have
-        under the Australian Consumer Law or other consumer protection laws that can't lawfully be excluded, including a right to a refund for a
-        major failure.
+        The Game may offer optional ads you choose to watch for a small reward, capped each day. Rewards are only given when the ad finishes.
       </p>
 
-      <h2>6. Rewarded ads</h2>
-      <p>
-        Some rewards are available by choosing to watch an ad. Watching ads is optional. We can't guarantee an ad will always be available, and we
-        may change or stop ad rewards.
-      </p>
-
-      <h2>7. Alliance chat and how to behave</h2>
-      <p>When you play, including in alliance chat, you agree not to:</p>
+      <h2>5. Fair play and alliance chat</h2>
+      <p>Don't:</p>
       <ul>
-        <li>harass, threaten, bully or abuse anyone, or post hateful, sexual, violent or illegal content;</li>
-        <li>share anyone's personal information, including your own contact details with players you don't know;</li>
-        <li>cheat, exploit bugs, use bots, hacks or modified clients, or interfere with the game or its servers;</li>
-        <li>buy, sell or trade accounts, currency or items outside the game, or advertise or spam;</li>
-        <li>impersonate anyone, including our staff.</li>
+        <li>cheat, use bots, modified clients or exploits, or tamper with the Game or our servers;</li>
+        <li>buy, sell or trade accounts or items outside the Game;</li>
+        <li>harass other players, share personal details, or use offensive names or messages in alliances and chat;</li>
+        <li>reverse engineer the Game except where the law allows it.</li>
       </ul>
       <p>
-        We may review chat and reports, remove content, and mute, suspend or ban accounts that break these rules. Please report anything that
-        worries you in the game or by email. If a ban is for a serious or repeated breach, you may lose access to your account and its items.
+        You can report and block players in chat, and alliance officers can hide messages and mute members. If you break these rules we may warn
+        you, hide your messages, reset progress gained unfairly, or suspend or close the account. For serious or repeated breaches we may close it
+        without a refund, except where the law requires one.
       </p>
 
-      <h2>8. Changes to the game</h2>
+      <h2>6. Changes to the Game</h2>
       <p>
-        We keep developing Rallyreign, so features, content and balance will change. We may need to stop offering the game at some point; if we do,
-        we will give you at least 60 days' notice in the game and stop selling virtual items when we announce it.
+        We keep improving the Game, so features, levels, items and balance will change. We will give at least 60 days' notice in the Game before
+        we shut the Game down. We may end support for old app versions or devices.
       </p>
 
-      <h2>9. Ending these terms</h2>
+      <h2>7. Our content</h2>
       <p>
-        You can stop playing and delete your account at any time (see <a href="/rallyreign/delete-account">Delete your account</a>). We may suspend
-        or end your access if you seriously or repeatedly break these terms, or if the law requires it. Deleting your account removes your progress
-        and items permanently.
+        The Game, its name, art, music, code and characters belong to {P} or our licensors. We give you a personal, non-exclusive, revocable
+        licence to play the Game for non-commercial purposes on devices you own or control. You may share screenshots and videos of your own play.
       </p>
 
-      <h2>10. Our responsibility to you</h2>
+      <h2>8. Your rights under consumer law</h2>
       <p>
-        We provide the game “as is” and can't promise it will always be available or free of errors. To the extent the law allows, we are not
-        liable for indirect or consequential loss, and our total liability to you is limited to the amount you paid us in the 12 months before the
-        claim. If the Australian Consumer Law applies and our liability can be limited, it is limited to supplying the service again or paying the
-        cost of having it supplied again. None of this limits liability that can't be limited by law.
+        Nothing in these terms removes rights you have under the law where you live that can't be excluded. For Australian consumers, our services
+        come with guarantees that cannot be excluded under the Australian Consumer Law. People in the EU/EEA and UK also keep their statutory
+        consumer rights, including rights for faulty digital content.
       </p>
 
-      <h2>11. Apple App Store</h2>
+      <h2>9. Limits on our liability</h2>
       <p>
-        If you downloaded Rallyreign from the App Store: these terms are between you and us, not Apple, and we (not Apple) are responsible for the
-        game, its support and any claims about it. Apple has no obligation to provide maintenance or support. If the game fails to meet any
-        applicable warranty, you may notify Apple, and Apple may refund the purchase price of the app (if any); Apple has no other warranty
-        obligation to the extent the law allows. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them
-        against you. You confirm you are not in a country subject to a US Government embargo and are not on a US Government list of prohibited or
-        restricted parties.
+        To the extent the law allows, the Game is provided “as is”, we aren't liable for indirect or consequential loss, and our total liability to
+        you is limited to the amount you paid us in the 12 months before the claim. Where the Australian Consumer Law allows us to limit our
+        liability for breach of a guarantee, we limit it to supplying the service again or paying for it to be supplied again.
       </p>
 
-      <h2>12. Privacy</h2>
+      <h2>10. Disputes and governing law</h2>
       <p>
-        Our <a href="/rallyreign/privacy">privacy policy</a> explains how we handle your personal information.
+        Please contact us first; most problems can be fixed quickly. These terms are governed by the law of Victoria, Australia. If you are a
+        consumer living in another country, you also keep the protection of the mandatory laws of that country and can bring a claim in your
+        local courts.
       </p>
 
-      <h2>13. Changes to these terms</h2>
+      <h2>11. Changes to these terms</h2>
       <p>
-        We may update these terms. We will post the new version here and update the date at the top, and tell you in the game before a significant
-        change takes effect. If you keep playing after that, the new terms apply.
+        If we change these terms in a way that matters, we will tell you in the Game before the change takes effect. If you keep playing after
+        that, the new terms apply.
       </p>
 
-      <h2>14. Governing law and contact</h2>
+      <h2>12. Apple App Store</h2>
       <p>
-        These terms are governed by the law of Victoria, Australia, and you and we submit to the courts there, without taking away any right you
-        have to bring a claim in the courts where you live. Questions? Email <Email /> or write to {P}, {game.address}.
+        If you got the Game from Apple's App Store: these terms are between you and us, not Apple. Apple has no obligation to provide support or
+        maintenance. Apple isn't responsible for any claims about the Game, including product liability, legal compliance or intellectual property
+        claims. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them. You also agree to Apple's Usage
+        Rules.
       </p>
+
+      <h2>13. Contact</h2>
+      <address>
+        {P} (ABN {game.abn})
+        <br />
+        {game.address}
+        <br />
+        <Email />
+      </address>
     </Layout>
   )
 }

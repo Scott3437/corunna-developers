@@ -68,7 +68,7 @@ export function Harbour() {
       <section className="hb-work" id="work">
         <div className="hb-section-head">
           <p className="hb-eyebrow">Our work</p>
-          <h2>Three products, built and run in-house</h2>
+          <h2>Four products, built and run in-house</h2>
         </div>
         {projects.map((p, i) => (
           <article

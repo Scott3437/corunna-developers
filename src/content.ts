@@ -1,6 +1,7 @@
 import chantelloMark from './assets/chantello-mark.svg'
 import sportapplyCrest from './assets/sportapply-crest.svg'
 import uguideMark from './assets/uguide-mark.svg'
+import rallyreignMark from './assets/rallyreign-mark.svg'
 
 /** The studio and what it has built. Every design shows this same content. */
 export const studio = {
@@ -8,7 +9,7 @@ export const studio = {
   legalName: 'Corunna Developers Pty Ltd',
   tagline: 'Independent software studio, made in Australia',
   intro:
-    'We design, build and run our own products: practical software for community sport, sports careers and the places people share.',
+    'We design, build and run our own products: practical software for community sport, sports careers and the places people share, and games people play together.',
   email: 'support@corunnadevelopers.com',
   principles: [
     { icon: 'pi pi-compass', title: 'Built for real people', text: 'Volunteers, parents, hosts and job seekers. If it needs a manual, we have not finished it.' },
@@ -152,6 +153,24 @@ export const projects: Project[] = [
       { network: 'facebook', url: 'https://www.facebook.com/profile.php?id=61595114597806' },
       { network: 'instagram', url: 'https://www.instagram.com/uguide.fyi/' },
     ],
+  },
+  {
+    id: 'rallyreign',
+    name: 'Rallyreign',
+    url: 'https://corunnadevelopers.com/rallyreign',
+    host: 'corunnadevelopers.com/rallyreign',
+    logo: rallyreignMark,
+    colour: '#9F1D2C',
+    accent: '#F2B33D',
+    ink: '#3D0A12',
+    category: 'Mobile strategy game',
+    summary: 'Our strategy game for iPhone and Android.',
+    description:
+      'Build up your forces, join an alliance and plan your next move together in alliance chat. Progress saves to the cloud so you can carry on from another phone, and every purchase shows exactly what you get: no loot boxes.',
+    highlights: ['Alliances and alliance chat', 'Cloud save across devices', 'Play free, rewarded ads optional', 'No loot boxes'],
+    platforms: ['iPhone', 'Android'],
+    stack: ['Supabase', 'Google AdMob'],
+    stores: [{ store: 'google-play' }, { store: 'app-store' }],
   },
 ]
 

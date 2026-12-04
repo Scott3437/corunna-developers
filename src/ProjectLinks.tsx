@@ -13,12 +13,12 @@ export function ProjectLinks({ project: p }: { project: Project }) {
           <a key={s.store} className="hb-store-badge" href={s.url} target="_blank" rel="noopener">
             <img src={googlePlayBadge} alt={`Get ${p.name} on Google Play`} width={145} height={56} />
           </a>
-        ) : s.store === 'app-store' && !s.url ? (
+        ) : !s.url ? (
           <span key={s.store} className="hb-store-soon">
-            <i className="pi pi-mobile" aria-hidden />
+            <i className={s.store === 'google-play' ? 'pi pi-android' : 'pi pi-mobile'} aria-hidden />
             <span>
               <small>Coming soon</small>
-              <strong>App Store</strong>
+              <strong>{s.store === 'google-play' ? 'Google Play' : 'App Store'}</strong>
             </span>
           </span>
         ) : null,

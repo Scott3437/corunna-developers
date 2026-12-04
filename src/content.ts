@@ -1,7 +1,7 @@
 import chantelloMark from './assets/chantello-mark.svg'
 import sportapplyCrest from './assets/sportapply-crest.svg'
 import uguideMark from './assets/uguide-mark.svg'
-import rallyreignMark from './assets/rallyreign-mark.svg'
+import rallyreignIcon from './assets/rallyreign-icon.svg'
 
 /** The studio and what it has built. Every design shows this same content. */
 export const studio = {
@@ -159,17 +159,18 @@ export const projects: Project[] = [
     name: 'Rallyreign',
     url: 'https://corunnadevelopers.com/rallyreign',
     host: 'corunnadevelopers.com/rallyreign',
-    logo: rallyreignMark,
-    colour: '#9F1D2C',
-    accent: '#F2B33D',
-    ink: '#3D0A12',
-    category: 'Mobile strategy game',
-    summary: 'Our strategy game for iPhone and Android.',
+    logo: rallyreignIcon,
+    // From the game's "Toybox Frontier" palette: team teal, star gold and charcoal outline
+    colour: '#0F6E6E',
+    accent: '#F2B632',
+    ink: '#2E2E38',
+    category: 'Squad strategy game',
+    summary: 'Squad battles. Rebuild the town.',
     description:
-      'Build up your forces, join an alliance and plan your next move together in alliance chat. Progress saves to the cloud so you can carry on from another phone, and every purchase shows exactly what you get: no loot boxes.',
-    highlights: ['Alliances and alliance chat', 'Cloud save across devices', 'Play free, rewarded ads optional', 'No loot boxes'],
+      'Lead your squad through the gates, smash the enemy outpost and rebuild a frontier town the storm left behind. Short battles, real progress, no paid random rewards.',
+    highlights: ['One-finger battles in 1 to 2 minutes', 'Rebuild your frontier town', 'Heroes at fixed prices, never a random pull', 'No loot boxes or gacha'],
     platforms: ['iPhone', 'Android'],
-    stack: ['Supabase', 'Google AdMob'],
+    stack: ['Unity', 'Supabase'],
     stores: [{ store: 'google-play' }, { store: 'app-store' }],
   },
 ]

@@ -7,6 +7,17 @@
   only when the owner asks.
 - Never point corunnadevelopers.com at a new deployment without the owner's go-ahead.
 
+## CI artifacts
+The Scott3437 account is on GitHub Free (0.5 GB of Actions artifact storage a month, $0 budget); when it runs out,
+artifact uploads fail until the month resets. This repo is public so it doesn't count, but follow the same rules so
+nothing breaks if it's made private. Caches don't count. Any workflow added to .github/workflows must follow these:
+- Every `actions/upload-artifact` step gets `continue-on-error: true`, so a full quota never fails a job or skips the jobs that depend on it.
+- Never upload as an artifact anything that's delivered somewhere else (a deploy, store upload or release).
+- Build outputs (bundles, binaries, dist folders): upload only on develop/main pushes or manual runs, never on PRs, with `retention-days: 1`.
+- Test results, logs and screenshots: upload only on failure (`if: failure()`), with `retention-days: 3`.
+- `docker/build-push-action`: set `DOCKER_BUILD_RECORD_UPLOAD: false`.
+- `actions/upload-pages-artifact`: keep it (deploys need it), set `retention-days: 1`, and don't add `continue-on-error`.
+
 ## Cleanup when done
 The Mac's disk fills up fast. Every session removes what it created before it finishes.
 

@@ -70,7 +70,7 @@ export function Support() {
       </Faq>
       <Faq q="How do I control spending?">
         Set a monthly spending limit in the game. Lowering it works at once; raising or removing it takes effect after 24 hours. Your purchase
-        history is in the game too. Players under 13 can't buy anything, and players aged 13 to 15 need a parent's approval.
+        history is in the game too. Players under 13 can't buy anything, and players aged 13 to 17 need a parent's approval.
       </Faq>
       <Faq q="How do I change my ad choices?">
         Reward ads are optional: you only see one when you choose to watch it for a reward. You can opt out of personalised ads in the game's

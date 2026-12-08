@@ -114,8 +114,8 @@ export function Privacy() {
       updated={game.updated}
       intro={
         <p>
-          Rallyreign (the “Game”) is published by {P} (ABN {game.abn}), an Australian company (“we”, “us”). This policy explains what we collect
-          when you play, why, who we share it with and the choices you have. It applies worldwide.
+          Rallyreign (the “Game”) is published by <b>{P}</b> (ABN {game.abn}), an Australian company (“we”, “us”). This policy explains what we
+          collect when you play, why, who we share it with and the choices you have. It applies worldwide.
         </p>
       }
     >
@@ -127,92 +127,182 @@ export function Privacy() {
 
       <h2>1. What we collect</h2>
       <ul>
-        <li>
-          <b>Player ID:</b> a random account number created when you first open the Game. We do not ask for your name or email to play. We use
-          it to run your account and keep your progress.
-        </li>
-        <li>
-          <b>Email address</b>, only if you choose to link one, so you can recover your account on another device.
-        </li>
-        <li>
-          <b>Game progress:</b> buildings, levels, heroes, items and settings, saved to the cloud so your progress survives a new phone.
-        </li>
-        <li>
-          <b>Birth month and year, and store country:</b> asked the first time you try to buy something or use free-text chat, to apply age
-          rules: no purchases and quick chat only under 13, parent approval for purchases under 16, and stricter defaults for under-18s in the
-          EU/EEA.
-        </li>
-        <li>
-          <b>Alliance activity:</b> your player name, alliance membership, the messages you send in alliance chat (which other members can read),
-          help requests, and reports and blocks you make or receive. We use it to run alliances and keep chat safe.
-        </li>
-        <li>
-          <b>Purchase records:</b> product, price, currency, store transaction ID, date and refunds, to deliver what you paid for, check receipts
-          with Apple or Google, enforce your spending limit, show your purchase history, handle refunds and meet tax law.
-        </li>
-        <li>
-          <b>Spending limit</b> you set, to block purchases above it.
-        </li>
-        <li>
-          <b>Basic technical data:</b> device type, operating system, app version and IP address (in server logs), for security, fraud
-          prevention and fixing problems.
-        </li>
+        <Collected
+          data={
+            <>
+              <b>Player ID:</b> a random account number created when you first open the Game. We do not ask for your name or email to play.
+            </>
+          }
+          when="First launch"
+          why="To run your account and keep your progress"
+        />
+        <Collected
+          data={
+            <>
+              <b>Game progress:</b> buildings, levels, heroes, items and settings
+            </>
+          }
+          when="While you play"
+          why="To save your progress to the cloud so it survives a new phone"
+        />
+        <Collected
+          data={
+            <>
+              <b>Birth month and year, and country</b> (only players who answered before 8 December 2026; the Game no longer asks)
+            </>
+          }
+          when="Already given"
+          why="To keep applying the age rules to that answer: no purchases, typed chat or personalised ads under 13 (no personalised ads under 16 in the EU/EEA)"
+        />
+        <Collected
+          data={
+            <>
+              <b>Game events:</b> for example sessions, battles, upgrades, purchases, ads watched
+            </>
+          }
+          when="While you play"
+          why="To see how the Game is played and improve it (our own analytics, tied to your Player ID)"
+        />
+        <Collected
+          data={
+            <>
+              <b>Purchase records:</b> product, price, currency, store transaction ID, date, refunds
+            </>
+          }
+          when="When you buy something"
+          why="To deliver what you paid for, check receipts with Apple or Google, enforce your spending limit, show your purchase history, handle refunds and meet tax law"
+        />
+        <Collected
+          data={
+            <>
+              <b>Spending limit</b> you set
+            </>
+          }
+          when="When you set it"
+          why="To block purchases above your limit"
+        />
+        <Collected
+          data={
+            <>
+              <b>Basic technical data:</b> device type, operating system, app version, IP address (in server logs)
+            </>
+          }
+          when="While online"
+          why="Security, fraud prevention and fixing problems"
+        />
+        <Collected
+          data={
+            <>
+              <b>Problem reports:</b> what you write in More › Report a problem, plus your Player ID, app version, device model, operating system,
+              language and the Game's recent error messages
+            </>
+          }
+          when="Only when you send a report"
+          why="To find and fix the problem you reported"
+        />
+        <Collected
+          data={
+            <>
+              <b>Crash reports:</b> when the Game crashes, freezes or hits an error, the error details, the screen you were on, app version, device
+              model, operating system, the Game's recent error messages and your Player ID. Never your name, email, advertising ID or anything you
+              typed
+            </>
+          }
+          when="Automatically, when something goes wrong"
+          why="Only to find and fix bugs. Not used for ads or profiling"
+        />
+        <Collected
+          data={
+            <>
+              <b>Sign-in link</b> (optional, later): an Apple or Google account ID if you choose to link one
+            </>
+          }
+          when="Only if you link it"
+          why="To recover your account on another device"
+        />
       </ul>
       <p>
         We do not collect your precise location, contacts, photos, microphone or camera. Payments are handled by Apple or Google.{' '}
         <b>We never see your card or bank details.</b>
       </p>
       <p>
-        <b>Ads.</b> The Game shows optional reward ads through Google AdMob that you choose to watch. Google may collect your device's advertising
-        ID, IP address and ad interactions to show and measure ads (see{' '}
-        <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>). We only allow personalised ads if
-        you are 13 or older (16 or older in the EU/EEA, UK and other places that require it) and, where the law requires, after you agree: in the
-        EU/EEA and UK we ask through Google's consent message, and on iPhone and iPad through Apple's App Tracking Transparency prompt. You can opt
-        out of personalised ads in the Game's settings and in your phone settings (iOS: Tracking; Android: Ads › Delete advertising ID).
+        <b>Ads.</b> The Game shows optional reward ads that you choose to watch, served by <b>Google AdMob</b> (Google LLC / Google Ireland Ltd).
+        Google's Mobile Ads SDK may collect your device's advertising ID (and other app-scoped identifiers), IP address (used to estimate your
+        general location), ad interactions, and diagnostic data such as crash logs and app launch time, to show, measure and protect ads against
+        fraud. The Game is rated 13+ and does not ask your age. Where the law requires (EU/EEA, UK and Switzerland), personalised ads are only
+        shown after you agree in the consent message shown when the Game starts. Players who told us before 8 December 2026 that they are under 13
+        (or under 16 in the EU/EEA) only get non-personalised ads, and under-13s only child-safe ads. On iPhone we ask Apple's “Allow tracking”
+        question before any tracking. You can change your consent any time in <b>More › Ad privacy choices</b> (EU/EEA, UK and Switzerland), and
+        in your phone settings (iOS: Settings › Privacy &amp; Security › Tracking; Android: Settings › Google › Ads › Delete advertising ID). How
+        Google uses data:{' '}
+        <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>
       </p>
       <p>
-        <b>Analytics.</b> We measure how the Game is played (for example, which levels are hard and how long sessions last) to improve it.
-        Analytics data is stored with our backend host, tied to your Player ID, not your name.
+        <b>Analytics.</b> We measure how the Game is played (for example, which levels are hard and how long sessions last) with our own system on
+        Supabase, to improve the Game. This data is tied to your Player ID, not your name.
+      </p>
+      <p>
+        <b>Measuring our ads (Android).</b> When we advertise the Game on Google and on Facebook/Instagram, we need to know which ads bring players
+        who enjoy it. For that the Android version includes:
+      </p>
+      <ul>
+        <li>
+          <b>Which ad or link you installed from.</b> Google Play tells the Game which link or ad led to the install (the “install referrer”: for
+          example a Google Ads click ID or an encrypted Meta campaign reference). We save it with your player ID on our own servers to compare ads,
+          and delete it with your account. It is not shared with anyone.
+        </li>
+        <li>
+          <b>Google Analytics for Firebase</b> (Google LLC / Google Ireland Ltd): app opens, the first-time tutorial being finished, reaching level
+          5, and purchases (product and price), with your device's advertising ID, app-instance ID, device and app details and approximate location
+          (from IP). How Google uses it:{' '}
+          <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>
+        </li>
+        <li>
+          <b>Meta SDK (app events)</b> (Meta Platforms, Inc. / Meta Platforms Ireland Ltd): the same few events (app opens/install, tutorial
+          finished, level 5 reached, purchases with price), with your device's advertising ID and device and app details. Meta uses them to measure
+          and improve our ads on Facebook and Instagram. Meta's policy:{' '}
+          <a href="https://www.facebook.com/privacy/policy">https://www.facebook.com/privacy/policy</a>
+        </li>
+      </ul>
+      <p>
+        Neither tool gets your name, email or anything you type. They never run for a player who told us they are under 13. In the EU/EEA, UK and
+        Switzerland, Firebase only runs if you agree in the consent message, and we don't use Meta there. You can stop ad tracking with your
+        phone's advertising ID settings (Android: Settings › Google › Ads › Delete advertising ID) and change consent in{' '}
+        <b>More › Ad privacy choices</b>.
       </p>
 
       <h2>2. Why we're allowed to use it (EU/EEA and UK)</h2>
       <ul>
         <li>
-          <b>Contract:</b> running your account, saving progress, alliances and chat, delivering purchases.
+          <b>Contract:</b> running your account, saving progress, delivering purchases.
         </li>
         <li>
-          <b>Legal obligation:</b> age checks for purchases, tax and consumer-law records.
+          <b>Legal obligation:</b> tax and consumer-law records.
         </li>
         <li>
-          <b>Legitimate interests:</b> security, fraud prevention, chat moderation, fixing bugs, improving the Game.
+          <b>Legitimate interests:</b> security, fraud prevention, fixing bugs, improving the Game.
         </li>
         <li>
-          <b>Consent:</b> personalised ads, and analytics where consent is required. You can withdraw it any time in settings.
+          <b>Consent:</b> personalised ads, and ad measurement (Firebase) where consent is required. You can withdraw it any time in settings.
         </li>
       </ul>
 
       <h2>3. Who we share it with</h2>
       <p>
-        We do not sell your personal information, and we don't share it for cross-context behavioural advertising except through the ad network
-        described above, and only with your consent where required.
+        We do not sell your personal information. We share it for advertising only with the ad and ad-measurement partners described above (Google
+        and Meta), and only with your consent where required.
       </p>
       <ul>
-        <li>
-          <b>Supabase, Inc.</b> (our backend host) stores accounts, saves, age answers, alliance data, analytics and purchase records on servers in
-          Seoul, South Korea (AWS ap-northeast-2).
-        </li>
-        <li>
-          <b>Apple</b> and <b>Google</b> process payments and confirm receipts. Their own policies apply.
-        </li>
-        <li>
-          <b>Google (AdMob)</b> serves reward ads and asks for ad consent. See section 1.
-        </li>
-        <li>
-          <b>Other players</b> see your player name, alliance and the messages you send in alliance chat.
-        </li>
-        <li>
-          <b>Authorities</b>, only when the law requires it.
-        </li>
+        <Shared who={<><b>Supabase, Inc.</b> (our backend host)</>} what="Stores accounts, saves, game events, old age answers and purchase records" where="Servers in Seoul, South Korea (AWS ap-northeast-2)" />
+        <Shared who={<><b>Apple</b> and <b>Google</b></>} what="Process payments and confirm receipts" where="Their own policies apply" />
+        <Shared who={<><b>Google</b> (AdMob)</>} what="Reward ads, ad measurement and fraud prevention" where="Google's servers worldwide; Google's own policies apply" />
+        <Shared who={<><b>Google</b> (Firebase Analytics, Android)</>} what="Measuring our ads on Google" where="Google's servers worldwide; Google's own policies apply" />
+        <Shared
+          who={<><b>Meta</b> (Meta SDK app events, Android, outside the EU/EEA, UK and Switzerland)</>}
+          what="Measuring our ads on Facebook and Instagram"
+          where="Meta's servers worldwide; Meta's own policies apply"
+        />
+        <Shared who={<b>Authorities</b>} what="Only when the law requires it" />
       </ul>
       <p>
         <b>Overseas transfers.</b> Your data is stored in South Korea and our service providers may process it in other countries, including the
@@ -223,20 +313,24 @@ export function Privacy() {
 
       <h2>4. Children</h2>
       <p>
-        The Game is not directed at children under 13. We do not knowingly collect more than the Player ID and game progress from a child under
-        13. If a player tells us they are under 13 when asked for their age, <b>purchases and personalised ads are switched off</b> and alliance
-        chat is limited to fixed quick-chat phrases. Players aged 13 to 15 need a parent's approval to buy, and under-18s in the EU/EEA have
-        purchases off by default. If you're a parent and think your child has given us personal information, contact us and we will delete it.
+        The Game is rated 13+ in the App Store and Google Play and is not directed at children under 13. It does not ask your age. We do not
+        knowingly collect personal information from a child under 13. For players who told us before 8 December 2026 that they are under 13,{' '}
+        <b>purchases, typed chat, personalised ads and ad measurement are switched off</b>. Players aged 13 to 17 need a parent's permission to
+        buy; parents can approve or block purchases with Ask to Buy (Apple) or Family Link (Google). If you're a parent and think your child has
+        given us personal information, contact us and we will delete it.
       </p>
 
       <h2>5. How long we keep it</h2>
       <ul>
-        <li>Game progress, alliance data, age answer and spending limit: until you delete your account, or after 24 months without signing in.</li>
+        <li>Game progress, any old age answer and spending limit: until you delete your account, or after 24 months without signing in.</li>
         <li>
           Purchase records: 7 years after the purchase, because tax and consumer law require it. After account deletion we keep only what those
           laws need, separated from the deleted account.
         </li>
+        <li>Problem reports: until the problem is resolved and for up to 12 months after, or until you delete your account.</li>
+        <li>Crash reports: up to 90 days.</li>
         <li>Server logs: up to 90 days.</li>
+        <li>Firebase and Meta: as set in their own settings (Firebase event data: 14 months).</li>
       </ul>
 
       <h2>6. Your choices and rights</h2>
@@ -249,8 +343,10 @@ export function Privacy() {
           <b>Correct</b> it (for example a wrong age answer: contact support).
         </li>
         <li>
-          <b>Delete</b> your account and its data: in the Game at <b>More › Delete account</b>, or by emailing us with your Player ID (shown under
-          More). See <a href="/rallyreign/delete-account">Delete your account</a>.
+          <b>Delete</b> your account and its data: in the Game at More › Delete account, or by emailing <Email /> with your Player ID (shown in
+          More). Deletion is immediate and permanent: your progress, cloud save, age answer, spending limit, profile, alliance membership, chat
+          messages, analytics and problem reports are erased. Purchase records are kept without your Player ID, as described in section 5. See{' '}
+          <a href="/rallyreign/delete-account">Delete your account</a>.
         </li>
         <li>
           <b>Opt out</b> of personalised ads and, where consent is used, analytics.
@@ -259,8 +355,9 @@ export function Privacy() {
       <p>
         People in the EU/EEA and UK can also object to or restrict processing, and complain to their local data protection authority. Australians
         can complain to the Office of the Australian Information Commissioner (<a href="https://www.oaic.gov.au">oaic.gov.au</a>) if we don't
-        resolve a complaint. California residents have the rights above under the CCPA/CPRA; we do not sell personal information as those laws
-        define it.
+        resolve a complaint. California residents have the rights above under the CCPA/CPRA. We do not sell personal information. Sending
+        ad-measurement events to Meta and Google may count as “sharing” for cross-context behavioural advertising under those laws; you can opt
+        out by deleting or resetting your advertising ID, or by emailing us.
       </p>
       <p>We reply within 30 days. We may ask for your Player ID to confirm the account is yours.</p>
 
@@ -286,6 +383,26 @@ export function Privacy() {
   )
 }
 
+/** One row of the policy's “What we collect” table: the data, when we collect it and why. */
+function Collected({ data, when, why }: { data: ReactNode; when: string; why: string }) {
+  return (
+    <li>
+      {data}
+      <br />
+      <i>When:</i> {when}. <i>Why:</i> {why}.
+    </li>
+  )
+}
+
+/** One row of the policy's “Who we share it with” table. */
+function Shared({ who, what, where }: { who: ReactNode; what: string; where?: string }) {
+  return (
+    <li>
+      {who}: {what}.{where && <> {where}.</>}
+    </li>
+  )
+}
+
 export function Terms() {
   return (
     <Layout
@@ -294,35 +411,31 @@ export function Terms() {
       updated={game.updated}
       intro={
         <p>
-          These terms are an agreement between you and {P} (ABN {game.abn}), an Australian company (“we”, “us”), the publisher of Rallyreign (the
-          “Game”). By playing you agree to them. If you are under 18, a parent or guardian should read them with you.
+          These terms are an agreement between you and <b>{P}</b> (ABN {game.abn}), an Australian company (“we”, “us”), the publisher of Rallyreign
+          (the “Game”). By playing you agree to them. If you are under 18, a parent or guardian should read them with you.
         </p>
       }
     >
       <h2>1. Who can play</h2>
-      <p>Anyone can download and play. The Game is not made for children under 13.</p>
+      <p>
+        The Game is rated for ages 13 and over in the App Store and Google Play and is not made for children under 13. Please don't play if you are
+        under 13.
+      </p>
       <ul>
         <li>
-          <b>Under 13:</b> you can play, but you cannot buy anything, you will not see personalised ads, and alliance chat is limited to quick-chat
-          phrases.
-        </li>
-        <li>
-          <b>13 to 15:</b> purchases need a parent or guardian's approval.
-        </li>
-        <li>
-          <b>Under 18 in the EU/EEA:</b> purchases are off by default.
+          <b>13 to 17:</b> you need a parent or guardian's permission before you buy anything. Parents can approve or block purchases with the
+          store's family settings (Ask to Buy on Apple devices, Family Link on Google Play).
         </li>
       </ul>
       <p>
-        We ask your birth month and year the first time you try to buy something or use free-text chat. Please answer truthfully. If we learn an
-        answer was wrong, we may change the account's age settings.
+        The Game does not ask your age. If we learn that a player is under 13, we may switch off purchases, typed chat and personalised ads for
+        that account, or delete it.
       </p>
 
       <h2>2. Your account</h2>
       <p>
-        The Game creates an account for you automatically. You may link an email address to recover it on another device. Keep your device secure:
-        anyone who can open the Game on your device can use your account. Don't sell, share or transfer your account. You can delete your account
-        at any time (see <a href="/rallyreign/delete-account">Delete your account</a>).
+        The Game creates an account for you automatically. You may link an Apple or Google sign-in to recover it on another device. Keep your
+        device secure: anyone who can open the Game on your device can use your account. Don't sell, share or transfer your account.
       </p>
 
       <h2>3. In-game items and Crystals</h2>
@@ -341,7 +454,7 @@ export function Terms() {
         </li>
         <li>
           <b>Spending limits.</b> You can set a monthly spending limit in the Game. Lowering it works at once; raising or removing it takes effect
-          after 24 hours. Your purchase history is in the Game.
+          after 24 hours. Your purchase history is in Settings.
         </li>
         <li>
           <b>Monthly card and season pass.</b> The monthly card gives the stated Crystals daily for 30 days from purchase. A season pass covers the
@@ -364,18 +477,17 @@ export function Terms() {
         The Game may offer optional ads you choose to watch for a small reward, capped each day. Rewards are only given when the ad finishes.
       </p>
 
-      <h2>5. Fair play and alliance chat</h2>
+      <h2>5. Fair play</h2>
       <p>Don't:</p>
       <ul>
         <li>cheat, use bots, modified clients or exploits, or tamper with the Game or our servers;</li>
         <li>buy, sell or trade accounts or items outside the Game;</li>
-        <li>harass other players, share personal details, or use offensive names or messages in alliances and chat;</li>
+        <li>harass other players or use offensive names (once player names, chat and alliances exist);</li>
         <li>reverse engineer the Game except where the law allows it.</li>
       </ul>
       <p>
-        You can report and block players in chat, and alliance officers can hide messages and mute members. If you break these rules we may warn
-        you, hide your messages, reset progress gained unfairly, or suspend or close the account. For serious or repeated breaches we may close it
-        without a refund, except where the law requires one.
+        If you break these rules we may warn you, reset progress gained unfairly, or suspend or close the account. For serious or repeated breaches
+        we may close it without a refund, except where the law requires one.
       </p>
 
       <h2>6. Changes to the Game</h2>
@@ -469,7 +581,8 @@ export function DeleteAccount() {
       <h2>What we keep</h2>
       <p>
         A record of each purchase (product, price, date and store transaction number) without your Player ID, for 7 years, because refund handling,
-        tax and consumer law require it. Purchases can't be restored to a new account.
+        tax and consumer law require it. Crystals can't be restored to a new account. One-time packs (season pass, bundles) can be: after you
+        reinstall the game or delete your account, tap <b>Restore purchases</b> in the shop.
       </p>
 
       <p className="rr-questions">

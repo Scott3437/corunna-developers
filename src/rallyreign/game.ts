@@ -7,7 +7,7 @@ export const game = {
   address: '214/242 Glen Huntly Road, Elsternwick VIC 3185, Australia',
   /** Fixed, so the prerendered pages don't change from one build to the next */
   copyrightYear: 2026,
-  updated: '4 December 2026',
+  updated: '8 December 2026',
 }
 
 export type PageId = 'home' | 'privacy' | 'terms' | 'support' | 'delete-account'

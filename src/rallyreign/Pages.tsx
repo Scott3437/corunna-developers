@@ -111,7 +111,7 @@ export function Privacy() {
     <Layout
       page="privacy"
       title="Privacy policy"
-      updated={game.updated}
+      updated="10 December 2026"
       intro={
         <p>
           Rallyreign (the “Game”) is published by <b>{P}</b> (ABN {game.abn}), an Australian company (“we”, “us”). This policy explains what we
@@ -203,9 +203,9 @@ export function Privacy() {
         <Collected
           data={
             <>
-              <b>Crash reports:</b> when the Game crashes, freezes or hits an error, the error details, the screen you were on, app version, device
-              model, operating system, the Game's recent error messages and your Player ID. Never your name, email, advertising ID or anything you
-              typed
+              <b>Crash reports:</b> when the Game crashes, freezes or hits an error, the error details, the screen you were on and the screens just
+              before it, the Game's memory use, app version, device model, operating system, the Game's recent error messages and your Player
+              ID. Never your name, email, advertising ID or anything you typed
             </>
           }
           when="Automatically, when something goes wrong"

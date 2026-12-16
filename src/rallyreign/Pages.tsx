@@ -1,8 +1,16 @@
 import type { ReactNode } from 'react'
+import { projects } from '../content'
+import { ProjectLinks } from '../ProjectLinks'
 import { Email, Layout } from './Layout'
 import { game } from './game'
 
 const P = game.publisher
+
+/** The game's store badges (Google Play, App Store coming soon), the same as on the home page's Rallyreign card */
+function StoreBadges() {
+  const project = projects.find((p) => p.id === 'rallyreign')
+  return project ? <ProjectLinks project={project} /> : null
+}
 
 export function Overview() {
   return (
@@ -11,6 +19,7 @@ export function Overview() {
       title="Rallyreign"
       intro={<p>Rallyreign is a mobile strategy game for iOS and Android, made and published by {P} in Australia.</p>}
     >
+      <StoreBadges />
       <ul className="rr-cards">
         <Card href="/rallyreign/support" icon="pi pi-question-circle" title="Support" text="Contact us and find answers to common questions." />
         <Card href="/rallyreign/privacy" icon="pi pi-shield" title="Privacy policy" text="What we collect, why, and the choices you have." />
@@ -45,6 +54,7 @@ export function Support() {
         </p>
       }
     >
+      <StoreBadges />
       <h2>Frequently asked questions</h2>
       <Faq q="Where do I find my Player ID?">
         Tap <b>More</b> in the game. Your Player ID is shown there, and you can tap it to copy it. Including it in an email helps us find your

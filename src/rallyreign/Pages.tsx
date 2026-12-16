@@ -90,6 +90,10 @@ export function Support() {
         Report the message, and block the player to hide their messages for you. Messages reported by three different players are hidden
         automatically, and alliance officers can hide messages and mute members. You can also email us with the player's name and the time.
       </Faq>
+      <Faq q="Why didn't my chat message send?">
+        Messages with slurs or hate aren't sent, and swear words show as ***. Three blocked messages in a week switch chat off for 24 hours. It
+        comes back on by itself.
+      </Faq>
       <Faq q="How do I delete my account?">
         In the game, tap <b>More</b>, then <b>Delete account</b>, then <b>Delete forever</b>. Or ask us by email. See{' '}
         <a href="/rallyreign/delete-account">Delete your account</a> for what is deleted and what we keep.
@@ -121,7 +125,7 @@ export function Privacy() {
     <Layout
       page="privacy"
       title="Privacy policy"
-      updated="10 December 2026"
+      updated="16 December 2026"
       intro={
         <p>
           Rallyreign (the “Game”) is published by <b>{P}</b> (ABN {game.abn}), an Australian company (“we”, “us”). This policy explains what we
@@ -199,6 +203,11 @@ export function Privacy() {
           }
           when="While online"
           why="Security, fraud prevention and fixing problems"
+        />
+        <Collected
+          data={<b>Alliance chat messages you type, and names you choose for yourself or your alliance</b>}
+          when="When you chat or name something"
+          why="To show them to your alliance, and to keep chat safe: words on our block list are hidden, messages are automatically checked for hate, threats, harassment and sexual content, and reported messages are reviewed by our staff"
         />
         <Collected
           data={
@@ -304,6 +313,11 @@ export function Privacy() {
       </p>
       <ul>
         <Shared who={<><b>Supabase, Inc.</b> (our backend host)</>} what="Stores accounts, saves, game events, old age answers and purchase records" where="Servers in Seoul, South Korea (AWS ap-northeast-2)" />
+        <Shared
+          who={<><b>OpenAI</b> (moderation service)</>}
+          what="Automatically checks alliance chat messages for hate, threats, harassment and sexual content. Gets only the message text, never your name or Player ID. Not used to train their models"
+          where="United States"
+        />
         <Shared who={<><b>Apple</b> and <b>Google</b></>} what="Process payments and confirm receipts" where="Their own policies apply" />
         <Shared who={<><b>Google</b> (AdMob)</>} what="Reward ads, ad measurement and fraud prevention" where="Google's servers worldwide; Google's own policies apply" />
         <Shared who={<><b>Google</b> (Firebase Analytics, Android)</>} what="Measuring our ads on Google" where="Google's servers worldwide; Google's own policies apply" />
@@ -492,9 +506,14 @@ export function Terms() {
       <ul>
         <li>cheat, use bots, modified clients or exploits, or tamper with the Game or our servers;</li>
         <li>buy, sell or trade accounts or items outside the Game;</li>
-        <li>harass other players or use offensive names (once player names, chat and alliances exist);</li>
+        <li>harass or threaten other players, post hate speech, slurs or sexual content, or use offensive names;</li>
         <li>reverse engineer the Game except where the law allows it.</li>
       </ul>
+      <p>
+        Alliance chat is filtered automatically: some words are hidden, messages with slurs or hate are not sent, and messages may be checked by an
+        automated moderation service. Repeated blocked messages switch chat off for your account for a while (24 hours at first, longer if it
+        happens again).
+      </p>
       <p>
         If you break these rules we may warn you, reset progress gained unfairly, or suspend or close the account. For serious or repeated breaches
         we may close it without a refund, except where the law requires one.

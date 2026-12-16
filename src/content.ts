@@ -172,7 +172,7 @@ export const projects: Project[] = [
     highlights: ['Quick one-finger squad battles', 'Build and upgrade your base', 'Alliances, bosses and a shared map', 'No loot boxes or gacha'],
     platforms: ['iPhone', 'Android'],
     stack: ['Unity', 'Supabase'],
-    stores: [{ store: 'google-play' }, { store: 'app-store' }],
+    stores: [{ store: 'google-play', url: 'https://play.google.com/store/apps/details?id=com.corunnadevelopers.rallyreign' }, { store: 'app-store' }],
   },
 ]
 

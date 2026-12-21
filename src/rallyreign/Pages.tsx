@@ -74,10 +74,6 @@ export function Support() {
         <a href="https://play.google.com/store/account">play.google.com/store/account</a>. If a refund is given, the refunded items or Crystals are
         removed from your account. Nothing here limits your rights under the Australian Consumer Law or other consumer laws that apply to you.
       </Faq>
-      <Faq q="Are there loot boxes?">
-        No. Nothing you buy with money or Crystals gives a random reward. Every item shows exactly what you get, with its real-money price, before
-        you buy. Heroes have a fixed price in shards and are never a random pull.
-      </Faq>
       <Faq q="How do I control spending?">
         Set a monthly spending limit in the game. Lowering it works at once; raising or removing it takes effect after 24 hours. Your purchase
         history is in the game too. Players under 13 can't buy anything, and players aged 13 to 17 need a parent's approval.
@@ -469,8 +465,7 @@ export function Terms() {
       </p>
       <ul>
         <li>
-          <b>You always know what you get.</b> Nothing you buy with money or Crystals gives a random reward. The contents of every item are shown
-          before you buy, with the real-money price.
+          <b>What you get.</b> The contents of every item are shown before you buy, with the real-money price.
         </li>
         <li>
           <b>A licence, not property.</b> Crystals and items are a limited, personal, non-transferable licence to use them in the Game. They have

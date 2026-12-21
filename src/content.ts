@@ -168,8 +168,8 @@ export const projects: Project[] = [
     category: 'Squad strategy game',
     summary: 'Rally your squad, rule the map.',
     description:
-      'Steer your squad through the gates, smash the storm-born scrap robots and rebuild your base. Join an alliance to beat bosses and hold the map. No paid random rewards.',
-    highlights: ['Quick one-finger squad battles', 'Build and upgrade your base', 'Alliances, bosses and a shared map', 'No loot boxes or gacha'],
+      'Steer your squad through the gates, smash the storm-born scrap robots and rebuild your base. Join an alliance to beat bosses and hold the map.',
+    highlights: ['Quick one-finger squad battles', 'Build and upgrade your base', 'Alliances, bosses and a shared map', 'Heroes who change the fight'],
     platforms: ['iPhone', 'Android'],
     stack: ['Unity', 'Supabase'],
     stores: [{ store: 'google-play', url: 'https://play.google.com/store/apps/details?id=com.corunnadevelopers.rallyreign' }, { store: 'app-store' }],
